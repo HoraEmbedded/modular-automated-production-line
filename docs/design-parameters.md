@@ -104,3 +104,13 @@ Les niveaux Read access et HMI access offrent des droits sans mot de passe plus 
 Vérification prévue : compilation, chargement, mise en ligne, puis échanges avec WinCC et contrôle des droits d'accès.
 
 Sources : [niveaux d'accès S7-1500](https://docs.tia.siemens.cloud/r/en-us/v20/functional-description-of-s7-1500-cpus-s7-1500/setting-the-operating-behavior-s7-1500/protection-security-s7-1500/settings-for-access-levels-s7-1500/what-you-should-know-about-the-access-levels-s7-1500).
+
+## 7. Préparation du banc virtuel
+
+| Paramètre | Choix | Justification |
+| --- | --- | --- |
+| Support simulation during block compilation | Activé pour le projet de test | Préparation des blocs pour PLCSIM Advanced V5.0. |
+| Compilation matérielle | Rebuild all | Vérification complète de la configuration initiale plutôt que des seules modifications. |
+| Accès en ligne | PLCSIM (Softbus) | Premier essai local sans reconfiguration du réseau Windows. Les champs IP du panneau de contrôle sont réservés au mode TCP/IP ; la configuration IP du projet reste inchangée. |
+
+[Manuel S7-PLCSIM Advanced V5.0](https://cache.industry.siemens.com/dl/files/110/109813110/att_1119149/v1/s7-plcsim_advanced_function_manual_en-US_en-US.pdf), §6.1.2.3.

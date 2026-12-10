@@ -53,18 +53,20 @@ Le plan d'adressage N0 est conservé pour la suite. Aucun réglage réseau Windo
 
 ## 4. Premier essai de l'automate
 
-Configuration envisagée : SIMATIC S7-1500, CPU 1511-1 PN. Firmware à définir avant compilation.
+Configuration du test : SIMATIC S7-1500, CPU 1511-1 PN (6ES7511-1AL03-0AB0), firmware V3.0.
 
 | Vérification | Résultat attendu | État |
 | --- | --- | --- |
 | Ouverture de PLCSIM Advanced | Panneau de contrôle accessible | OK |
 | Ouverture de Factory I/O | Application accessible | OK |
-| Compilation matérielle | 0 erreur | À réaliser |
+| Compilation matérielle | 0 erreur | OK : 0 erreur, 1 avertissement |
 | Démarrage de l'instance virtuelle | Instance disponible | À réaliser |
 | Chargement depuis TIA Portal | Chargement réussi | À réaliser |
 | Mise en ligne | CPU en RUN | À réaliser |
 | Connexion WinCC | Échange de variables | À réaliser |
 | Connexion de l'émulateur d'E/S | Échange de données | À réaliser |
+
+Compilation matérielle : avertissement relatif à l'absence de protection par mot de passe de l'écran CPU. Non bloquant pour le banc virtuel ; à traiter avant une éventuelle mise en service physique.
 
 TC-01 : en cours.
 
@@ -81,6 +83,5 @@ TC-01 : en cours.
 
 ## 6. Points à traiter
 
-- Sélectionner un firmware CPU compatible avec TIA Portal et PLCSIM Advanced.
 - Vérifier la chaîne de compilation, de chargement et de démarrage sur le poste Windows actuel (risques R-09 et R-21).
 - Compléter les essais de communication lors de l'intégration des services.
