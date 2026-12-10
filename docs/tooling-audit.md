@@ -61,8 +61,9 @@ Configuration du test : SIMATIC S7-1500, CPU 1511-1 PN (6ES7511-1AL03-0AB0), fir
 | Ouverture de Factory I/O | Application accessible | OK |
 | Compilation matérielle | 0 erreur | OK : 0 erreur, 1 avertissement |
 | Démarrage de l'instance virtuelle | Instance disponible | OK : ProductionLineTest, S7-1500, STOP |
-| Chargement depuis TIA Portal | Chargement réussi | À réaliser |
-| Mise en ligne | CPU en RUN | À réaliser |
+| Chargement depuis TIA Portal | Chargement réussi | OK : 0 erreur, 0 avertissement |
+| Démarrage CPU | Démarrage après chargement | OK : démarrage confirmé par TIA Portal |
+| Mise en ligne | CPU en RUN, adresse effective | À vérifier |
 | Connexion WinCC | Échange de variables | À réaliser |
 | Connexion de l'émulateur d'E/S | Échange de données | À réaliser |
 
@@ -70,13 +71,15 @@ Compilation matérielle : avertissement relatif à l'absence de protection par m
 
 Instance ProductionLineTest créée en mode PLCSIM (Softbus). Adresse initiale affichée : 192.168.0.1. Adresse de projet : 172.22.10.10/24, à vérifier après chargement.
 
+Premier chargement : confirmation du mot de passe des données confidentielles dans Load preview, puis chargement réussi sans désactivation des protections. Certificats, configuration matérielle, connexions, routage, bloc Main et table de variables chargés. Démarrage confirmé dans le journal TIA Portal.
+
 TC-01 : en cours.
 
 ## 5. Essais de communication
 
 | Liaison | Vérification | État |
 | --- | --- | --- |
-| TIA Portal / automate virtuel | Chargement et mise en ligne | À réaliser |
+| TIA Portal / automate virtuel | Chargement et mise en ligne | Chargement OK ; mise en ligne à vérifier |
 | WinCC / automate | Lecture et écriture de variables | À réaliser |
 | Modbus TCP | Lecture d'un registre | À réaliser |
 | OPC UA | Exploration et lecture d'une variable | À réaliser |
@@ -85,5 +88,5 @@ TC-01 : en cours.
 
 ## 6. Points à traiter
 
-- Vérifier la chaîne de compilation, de chargement et de démarrage sur le poste Windows actuel (risques R-09 et R-21).
+- Vérifier l'état RUN et l'adresse IP en ligne (risques R-09 et R-21).
 - Compléter les essais de communication lors de l'intégration des services.
