@@ -38,7 +38,7 @@ The controller choice, software compatibility and communication capabilities wil
 
 Requirements analysis, functional design, incremental implementation and verification follow an incremental V-model. Requirements are linked to tests and evidence. Product ownership, confirmed transfers, fault recovery and communication diagnostics are treated as core design functions.
 
-The project uses the developed functional and technical specification, version 2.1 (24 November 2026, original document reference AFGX-CDCF-002). Publication of the reference PDF is pending; requirements and initial numerical targets are subject to review.
+The project uses the developed functional and technical specification, version 2.1 (24 November 2026, original document reference AFGX-CDCF-002). The [reference PDF](docs/requirements-v2.1.pdf) is available in the repository. Requirements and initial numerical targets remain subject to the requirements review. SHA-256: `b4a3d58c91988d491050158fcea36fb1fdd6e4aaf10954701668bd7b5a24bb2e`.
 
 ## Acceptance objectives
 
