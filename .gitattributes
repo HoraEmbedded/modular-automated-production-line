@@ -1,0 +1,9 @@
+# Normalize line endings for text files
+* text=auto
+
+# Binary files: do not normalize or diff as text
+*.zap18 binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.mp4 binary

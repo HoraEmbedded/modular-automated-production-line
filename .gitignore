@@ -1,0 +1,16 @@
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+~$*
+
+# Editors
+.vscode/
+
+# TIA Portal and WinCC working projects
+tia-live/
+*.ap18
+
+# Temporary files
+*.tmp
+*.bak
