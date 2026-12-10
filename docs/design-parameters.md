@@ -87,3 +87,20 @@ La séparation logique contrôle/données permet de maîtriser les accès au pro
 ## 5. Intégrité des documents
 
 SHA-256 : empreinte de 256 bits, soit 256 / 4 = 64 caractères hexadécimaux. Permet de comparer le contenu exact du cahier des charges entre les environnements. L'empreinte de référence figure dans le rapport d'audit.
+
+## 6. Protection de la CPU
+
+Configuration retenue dans l'assistant de sécurité TIA Portal, avant le premier chargement.
+
+| Paramètre | Configuration | Justification |
+| --- | --- | --- |
+| Données confidentielles de configuration | Protection activée | Protection des données sensibles, notamment les clés privées de certificats. |
+| Communication PG/PC et HMI | Secure only | TIA Portal V18, firmware V3.0 et WinCC V18 permettent la communication sécurisée ; aucun besoin actuel de communication ancienne génération. |
+| Niveau d'accès sans mot de passe | No access | Limiter les accès non autorisés lors du premier essai. |
+| Accès complet | Mot de passe | Réserver les modifications et interventions d'ingénierie aux accès autorisés. |
+
+Les niveaux Read access et HMI access offrent des droits sans mot de passe plus étendus ; leur utilisation sera évaluée selon les besoins de supervision. PUT/GET reste désactivé pour le premier essai. Les réglages spécifiques à OPC UA, Modbus TCP et MQTT seront traités avec les essais correspondants.
+
+Vérification prévue : compilation, chargement, mise en ligne, puis échanges avec WinCC et contrôle des droits d'accès.
+
+Sources : [niveaux d'accès S7-1500](https://docs.tia.siemens.cloud/r/en-us/v20/functional-description-of-s7-1500-cpus-s7-1500/setting-the-operating-behavior-s7-1500/protection-security-s7-1500/settings-for-access-levels-s7-1500/what-you-should-know-about-the-access-levels-s7-1500).
