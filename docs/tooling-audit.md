@@ -60,13 +60,15 @@ Configuration du test : SIMATIC S7-1500, CPU 1511-1 PN (6ES7511-1AL03-0AB0), fir
 | Ouverture de PLCSIM Advanced | Panneau de contrôle accessible | OK |
 | Ouverture de Factory I/O | Application accessible | OK |
 | Compilation matérielle | 0 erreur | OK : 0 erreur, 1 avertissement |
-| Démarrage de l'instance virtuelle | Instance disponible | À réaliser |
+| Démarrage de l'instance virtuelle | Instance disponible | OK : ProductionLineTest, S7-1500, STOP |
 | Chargement depuis TIA Portal | Chargement réussi | À réaliser |
 | Mise en ligne | CPU en RUN | À réaliser |
 | Connexion WinCC | Échange de variables | À réaliser |
 | Connexion de l'émulateur d'E/S | Échange de données | À réaliser |
 
 Compilation matérielle : avertissement relatif à l'absence de protection par mot de passe de l'écran CPU. Non bloquant pour le banc virtuel ; à traiter avant une éventuelle mise en service physique.
+
+Instance ProductionLineTest créée en mode PLCSIM (Softbus). Adresse initiale affichée : 192.168.0.1. Adresse de projet : 172.22.10.10/24, à vérifier après chargement.
 
 TC-01 : en cours.
 
