@@ -43,13 +43,19 @@ PLCSIM Advanced control panel opened successfully, with online access set to PLC
 
 Siemens license availability was confirmed by the project author. Individual license types, expiration dates and WinCC PowerTag capacity were not supplied for this report. No license screenshots, keys or serial numbers are published. Runtime entitlement and capacity will be checked when required by the tests.
 
+## Network inventory
+
+The proposed control subnet (172.22.10.0/24) and data subnet (172.22.20.0/24) do not overlap any of the local IPv4 interface prefixes or non-default routes reported during the inspection. The WSL subnet is distinct from both proposed subnets.
+
+The N0 address plan is retained provisionally (PLC: 172.22.10.10/24). Adapter identity, virtual network isolation and connectivity remain to be verified during configuration. Docker network ranges should be rechecked when its services are started. No host network settings were changed.
+
 ## Initial functional test
 
 Candidate: S7-1500 CPU 1511-1 PN; firmware and final architecture decision pending.
 
 | Check | Expected result | Status |
 | --- | --- | --- |
-| Lab network address plan | No conflicting subnet or address; isolation confirmed | Pending |
+| Lab network address plan | No conflicting subnet or address; isolation confirmed | Preliminary check: no overlap observed; isolation pending |
 | Hardware compilation | Zero errors | Not tested |
 | Virtual PLC startup | Instance available | Not tested |
 | Download from TIA Portal | Successful transfer | Not tested |
