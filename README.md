@@ -53,6 +53,7 @@ Développement suivant un cycle en V incrémental : analyse des exigences, conce
 | --- | --- |
 | [Cahier des charges v2.1](docs/requirements-v2.1.pdf) | Besoin, architecture, exigences et critères de réception |
 | [Audit d'outillage](docs/tooling-audit.md) | Configuration du poste, versions logicielles et essais de la chaîne d'ingénierie |
+| [Référentiel technique](docs/design-parameters.md) | Paramètres de conception, caractéristiques, calculs et justification des choix |
 
 Les programmes automate, les interfaces de supervision et les résultats d'essais seront ajoutés au fur et à mesure du développement.
 

@@ -1,0 +1,89 @@
+# Référentiel technique
+
+Paramètres de conception, caractéristiques utiles et calculs de dimensionnement. Les valeurs proposées sont révisées à partir des essais.
+
+Référence : [cahier des charges v2.1](requirements-v2.1.pdf). Les versions installées et les résultats de vérification sont regroupés dans l'[audit d'outillage](tooling-audit.md).
+
+## 1. Architecture du procédé
+
+| Paramètre | Valeur | Origine et justification |
+| --- | --- | --- |
+| Stations | 5 | Cahier des charges, §3.1 : identification, assemblage, contrôle qualité, conditionnement et tri. Séparation des fonctions pour faciliter la coordination et les essais par station. |
+| Tampons intermédiaires | 4, capacité unitaire | Cahier des charges, §3.1 : une place entre chaque paire de stations successives. Permet de découpler les opérations sans introduire une gestion de file multipièce dès la configuration C0. |
+| Variantes | A et B | Cahier des charges, §3.2 : parcours commun ; insertion à S2 uniquement pour B. Le suivi de la recette doit distinguer les deux gammes. |
+
+### Capacité de la ligne C0
+
+- Nombre d'emplacements : 5 + 4 = **9**.
+- Nombre de frontières de transfert : 9 - 1 = **8**, pour un parcours linéaire.
+- Encours maximal : 9 pièces, à raison d'une pièce par emplacement. Une réservation ne crée pas de pièce supplémentaire ; une pièce en transfert reste attribuée à sa source jusqu'à confirmation.
+
+Une capacité de tampon supérieure nécessiterait d'adapter le suivi des pièces et les règles de réservation.
+
+## 2. Environnement de développement
+
+| Élément | Choix | Justification |
+| --- | --- | --- |
+| TIA Portal et STEP 7 Professional | V18 | Environnement Siemens prévu au cahier des charges et disponible sur le poste. Configuration et programmation du S7-1500. |
+| S7-PLCSIM Advanced | V5.0 Update 2 | Disponible sur le poste ; exécution d'un S7-1500 virtuel et possibilité de communication réseau selon les fonctions prises en charge. Les échanges externes seront vérifiés séparément. |
+| WinCC Runtime Professional | V18 | Supervision, commandes opérateur, alarmes et suivi des données de production sur PC. |
+| Factory I/O | V2.5.10 | Émulation visuelle des capteurs et actionneurs, en complément du banc de test logique. Utilisation à confirmer selon les besoins de la maquette. |
+
+Le choix de famille d'automate sera justifié après le premier essai : S7-1200 avec PLCSIM standard ou S7-1500 avec PLCSIM Advanced. La comparaison portera notamment sur la compatibilité des outils, les ressources et les communications nécessaires.
+
+## 3. Automate du banc de test
+
+**Configuration sélectionnée :** SIMATIC S7-1500, CPU 1511-1 PN, 6ES7511-1AL03-0AB0, firmware V3.0.
+
+| Caractéristique | Valeur | Utilité dans le projet |
+| --- | --- | --- |
+| Mémoire de travail programme | 300 Ko | Exécution des blocs de commande des stations, des transferts et de la gestion des défauts. |
+| Mémoire de travail données | 1,5 Mo | Stockage des états, recettes, variables et données de suivi. |
+| Temps d'opération binaire | 25 ns (catalogue TIA V18) | Indication de performance élémentaire ; ne représente pas le temps de cycle du programme. |
+| Interface PROFINET | 1 interface RT/IRT, 2 ports | Communication industrielle ; deux ports appartenant à la même interface. |
+
+Ces capacités sont des caractéristiques constructeur, et non des objectifs de dimensionnement. La CPU 1511-1 PN est une candidate de départ ; une CPU 1513 ou 1515 ne sera envisagée que si les ressources ou fonctionnalités requises le justifient. L'occupation mémoire et le temps de cycle seront mesurés sur le programme développé.
+
+Le firmware V3.0 correspond à la configuration disponible dans TIA V18 et à la génération prise en charge par PLCSIM Advanced V5.0. Un firmware ultérieur n'est pas retenu pour cet essai sans vérification de compatibilité.
+
+**Conversion :** 25 ns = 25 × 10⁻⁹ s = 0,025 µs. Cette valeur est celle affichée dans le catalogue installé ; les fiches Siemens plus récentes indiquent 6 ns pour la même référence. Les performances du simulateur ne sont pas déduites de cette valeur constructeur.
+
+Sources : [fiche technique Siemens de la CPU](https://sieportal.siemens.com/en-ww/products-services/10204209), [manuel S7-PLCSIM Advanced V5.0](https://cache.industry.siemens.com/dl/files/110/109813110/att_1119149/v1/s7-plcsim_advanced_function_manual_en-US_en-US.pdf).
+
+## 4. Adressage réseau
+
+Plan N0 proposé au §3.6 du cahier des charges.
+
+| Domaine | Équipement | Adresse IPv4 |
+| --- | --- | --- |
+| Contrôle | Automate central | 172.22.10.10 |
+| Contrôle | E/S PROFINET IO | 172.22.10.20 |
+| Contrôle | Interface contrôle Edge | 172.22.10.30 |
+| Contrôle | Partenaire Modbus | 172.22.10.40 |
+| Contrôle | WinCC et poste d'ingénierie | 172.22.10.50 |
+| Données | Interface données Edge | 172.22.20.30 |
+| Données | Broker MQTT | 172.22.20.40 |
+| Données | Abonné de validation | 172.22.20.50 |
+
+- Réseaux de contrôle et de données : 172.22.10.0/24 et 172.22.20.0/24.
+- Masque : 255.255.255.0. Le préfixe /24 simplifie le découpage et laisse une marge d'adressage suffisante.
+- Plage privée IPv4 : 172.16.0.0/12. Les adresses exactes sont une convention de conception, adaptable en cas de conflit.
+- Pas de passerelle par défaut prévue pour le premier banc isolé.
+- Mode PLCSIM (Softbus) pour le test local TIA ; TCP/IP à configurer pour les essais réseau correspondants.
+
+### Calcul de la capacité IPv4
+
+Pour un sous-réseau IPv4 ordinaire de préfixe p :
+
+```text
+Nombre d'adresses hôtes = 2^(32 - p) - 2
+Pour p = 24 : 2^8 - 2 = 254
+```
+
+32 : nombre de bits d'une adresse IPv4 ; p : nombre de bits du préfixe réseau ; 2 : adresses réseau et diffusion réservées. Un /28 offrirait 14 adresses hôtes ; il serait plus compact, mais le /24 du plan N0 facilite les extensions et reste cohérent avec les deux domaines prévus.
+
+La séparation logique contrôle/données permet de maîtriser les accès au procédé et les flux de télémétrie. Elle sera vérifiée lors de la configuration du banc.
+
+## 5. Intégrité des documents
+
+SHA-256 : empreinte de 256 bits, soit 256 / 4 = 64 caractères hexadécimaux. Permet de comparer le contenu exact du cahier des charges entre les environnements. L'empreinte de référence figure dans le rapport d'audit.
