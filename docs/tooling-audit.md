@@ -47,7 +47,7 @@ Siemens license availability was confirmed by the project author. Individual lic
 
 The proposed control subnet (172.22.10.0/24) and data subnet (172.22.20.0/24) do not overlap any of the local IPv4 interface prefixes or non-default routes reported during the inspection. The WSL subnet is distinct from both proposed subnets.
 
-The N0 address plan is retained provisionally (PLC: 172.22.10.10/24). Adapter identity, virtual network isolation and connectivity remain to be verified during configuration. Docker network ranges should be rechecked when its services are started. No host network settings were changed.
+The N0 address plan is retained provisionally (PLC: 172.22.10.10/24). The Siemens PLCSIM Virtual Ethernet Adapter was identified and reported Up. Its existing subnet differs from the proposed N0 control subnet. Initial local PLC testing will use PLCSIM (Softbus) without changing host adapter settings. TCP/IP adapter configuration, isolation and connectivity will be verified separately when required. Docker network ranges should be rechecked when its services are started. No host network settings were changed.
 
 ## Initial functional test
 
@@ -55,7 +55,7 @@ Candidate: S7-1500 CPU 1511-1 PN; firmware and final architecture decision pendi
 
 | Check | Expected result | Status |
 | --- | --- | --- |
-| Lab network address plan | No conflicting subnet or address; isolation confirmed | Preliminary check: no overlap observed; isolation pending |
+| Lab network address plan | No conflicting subnet or address; isolation confirmed | Preliminary check: no overlap observed; Siemens adapter identified; isolation pending |
 | Hardware compilation | Zero errors | Not tested |
 | Virtual PLC startup | Instance available | Not tested |
 | Download from TIA Portal | Successful transfer | Not tested |
