@@ -1,83 +1,86 @@
-# Tooling audit
+# Audit d'outillage
 
-**Status:** In progress | **Date:** 2026-12-10
+**Date :** 10 décembre 2026  
+**État :** en cours
 
-**Reference:** [Requirements specification v2.1](requirements-v2.1.pdf), AFGX-CDCF-002  
-**SHA-256:** `b4a3d58c91988d491050158fcea36fb1fdd6e4aaf10954701668bd7b5a24bb2e`
+Référence : [cahier des charges v2.1](requirements-v2.1.pdf), AFGX-CDCF-002.
 
-Scope: environment inventory and initial verification of the engineering chain (requirement AFG-001, test TC-01, risks R-09 and R-21).
+Empreinte SHA-256 : `b4a3d58c91988d491050158fcea36fb1fdd6e4aaf10954701668bd7b5a24bb2e`
 
-## Workstation
+Objectif : vérifier la chaîne d'ingénierie avant le développement de la ligne (AFG-001, TC-01).
 
-| Item | Observed configuration |
+## 1. Configuration du poste
+
+| Élément | Configuration |
 | --- | --- |
-| Operating system | Windows 11 Pro, version 10.0.26300, build 26300, 64-bit |
-| Physical memory reported | 31.4 GiB |
-| Hypervisor | Present |
-| Virtualization-based security (VBS) | Running; no individual security service reported by the queried fields |
-| WSL | Ubuntu and docker-desktop, both WSL 2 and stopped at the time of inspection |
+| Système | Windows 11 Pro, 64 bits |
+| Version / build | 10.0.26300 / 26300 |
+| Mémoire physique détectée | 31,4 Gio |
+| Hyperviseur | Actif |
+| Sécurité basée sur la virtualisation (VBS) | Active |
+| WSL 2 | Ubuntu et docker-desktop, arrêtés lors du relevé |
 | Git | 2.53.0.windows.1 |
 | Visual Studio Code | 1.149.0, x64 |
 
-Source: local PowerShell output. Full Hyper-V role status was not confirmed because the optional-feature query required elevation. Windows build support by the selected Siemens versions has not yet been established.
+## 2. Environnement Siemens et simulation
 
-## Installed software
-
-| Component | Observed version |
+| Logiciel | Version |
 | --- | --- |
-| TIA Portal engineering suite (STEP 7 Professional, STEP 7 Safety, WinCC Professional) | V18.0; release V18.00.01.00_42.01.00.01 |
+| TIA Portal / STEP 7 Professional / STEP 7 Safety / WinCC Professional | V18.0 |
+| Révision de la suite d'ingénierie | V18.00.01.00_42.01.00.01 |
 | WinCC Runtime Professional | V18.0 |
 | WinCC Runtime Professional Simulation | V18.0 |
-| S7-PLCSIM (standard) | V18 SP2 |
+| S7-PLCSIM | V18 SP2 |
 | S7-PLCSIM Advanced | V5.0 Update 2 |
 | Factory I/O | 2.5.10 |
 | Automation License Manager | V6.2 SP5 |
 
-The installed-products inventory also lists the V17 engineering suite and WinCC Runtime Advanced Simulation V17.0 Update 5. These are not the selected project environment.
+Licences Siemens disponibles. Capacité PowerTags à relever lors de la configuration WinCC.
 
-Source: installed-products dialog, PLCSIM Advanced control panel and Factory I/O version screen, inspected during the audit. The screenshots are not versioned; the relevant values are transcribed here.
+## 3. Réseau
 
-PLCSIM Advanced control panel opened successfully, with online access set to PLCSIM mode and no active PLC instance. Factory I/O opened successfully. This establishes application availability, not successful PLC execution or communication.
+| Élément | Résultat |
+| --- | --- |
+| Réseau de contrôle prévu | 172.22.10.0/24 |
+| Réseau de données prévu | 172.22.20.0/24 |
+| Adresse automate prévue | 172.22.10.10 |
+| Masque | 255.255.255.0 |
+| Chevauchement avec les réseaux existants | Aucun détecté lors du relevé |
+| Adaptateur Siemens PLCSIM Virtual Ethernet Adapter | Présent, actif |
+| Mode retenu pour le premier essai | PLCSIM (Softbus) |
 
-## Licensing
+Le plan d'adressage N0 est conservé pour la suite. Aucun réglage réseau Windows modifié. La configuration TCP/IP et l'isolement du banc seront vérifiés lors des essais de communication, avec un nouveau contrôle des plages Docker si nécessaire.
 
-Siemens license availability was confirmed by the project author. Individual license types, expiration dates and WinCC PowerTag capacity were not supplied for this report. No license screenshots, keys or serial numbers are published. Runtime entitlement and capacity will be checked when required by the tests.
+## 4. Premier essai de l'automate
 
-## Network inventory
+Configuration envisagée : SIMATIC S7-1500, CPU 1511-1 PN. Firmware à définir avant compilation.
 
-The proposed control subnet (172.22.10.0/24) and data subnet (172.22.20.0/24) do not overlap any of the local IPv4 interface prefixes or non-default routes reported during the inspection. The WSL subnet is distinct from both proposed subnets.
-
-The N0 address plan is retained provisionally (PLC: 172.22.10.10/24). The Siemens PLCSIM Virtual Ethernet Adapter was identified and reported Up. Its existing subnet differs from the proposed N0 control subnet. Initial local PLC testing will use PLCSIM (Softbus) without changing host adapter settings. TCP/IP adapter configuration, isolation and connectivity will be verified separately when required. Docker network ranges should be rechecked when its services are started. No host network settings were changed.
-
-## Initial functional test
-
-Candidate: S7-1500 CPU 1511-1 PN; firmware and final architecture decision pending.
-
-| Check | Expected result | Status |
+| Vérification | Résultat attendu | État |
 | --- | --- | --- |
-| Lab network address plan | No conflicting subnet or address; isolation confirmed | Preliminary check: no overlap observed; Siemens adapter identified; isolation pending |
-| Hardware compilation | Zero errors | Not tested |
-| Virtual PLC startup | Instance available | Not tested |
-| Download from TIA Portal | Successful transfer | Not tested |
-| Online CPU state | RUN | Not tested |
-| WinCC communication | Successful tag exchange | Not tested |
-| I/O emulator connection | Confirmed data exchange | Not tested |
+| Ouverture de PLCSIM Advanced | Panneau de contrôle accessible | OK |
+| Ouverture de Factory I/O | Application accessible | OK |
+| Compilation matérielle | 0 erreur | À réaliser |
+| Démarrage de l'instance virtuelle | Instance disponible | À réaliser |
+| Chargement depuis TIA Portal | Chargement réussi | À réaliser |
+| Mise en ligne | CPU en RUN | À réaliser |
+| Connexion WinCC | Échange de variables | À réaliser |
+| Connexion de l'émulateur d'E/S | Échange de données | À réaliser |
 
-TC-01 has not been completed. A virtual CPU startup alone will not establish full test acceptance.
+TC-01 : en cours.
 
-## Communication compatibility
+## 5. Essais de communication
 
-| Service | Minimal verification | Status |
+| Liaison | Vérification | État |
 | --- | --- | --- |
-| TIA Portal to virtual PLC | Download and online monitoring | Not tested |
-| WinCC to PLC | Read/write a test tag as appropriate | Not tested |
-| Modbus TCP | Read a known register | Not tested |
-| OPC UA | Browse and read a known node | Not tested |
-| MQTT | Publish and receive a test message | Not tested |
-| Physical PROFINET IO | Cyclic I/O exchange with compatible hardware | Conditional; availability unconfirmed |
+| TIA Portal / automate virtuel | Chargement et mise en ligne | À réaliser |
+| WinCC / automate | Lecture et écriture de variables | À réaliser |
+| Modbus TCP | Lecture d'un registre | À réaliser |
+| OPC UA | Exploration et lecture d'une variable | À réaliser |
+| MQTT | Publication et réception d'un message | À réaliser |
+| PROFINET IO | Échange cyclique d'E/S physiques | Selon le matériel disponible |
 
-## Current assessment
+## 6. Points à traiter
 
-The selected engineering applications are installed and the simulation control panel is accessible. CPU firmware compatibility, network configuration, license capacity and end-to-end functionality remain to be verified. The primary acceptance objective is H0-E; physical validation depends on available equipment.
-
-Evidence policy: record measured configurations and test outcomes in text. Screenshots are kept out of the public repository at the author's request. Record exact error messages and test conditions if failures occur. No change to Windows virtualization or PLC access protection has been made during this inventory.
+- Sélectionner un firmware CPU compatible avec TIA Portal et PLCSIM Advanced.
+- Vérifier la chaîne de compilation, de chargement et de démarrage sur le poste Windows actuel (risques R-09 et R-21).
+- Compléter les essais de communication lors de l'intégration des services.

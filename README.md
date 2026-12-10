@@ -1,89 +1,65 @@
-# Modular Automated Production Line
+# Ligne de production automatisée modulaire
 
-Design and control of a five-station industrial production line with product traceability, controlled fault recovery and industrial communication.
+Conception et automatisation d'une ligne de production à cinq stations avec suivi des pièces, reprise après défaut et communication industrielle.
 
-## Project overview
+## Présentation du projet
 
-This individual engineering project covers the design, programming, supervision, integration and validation of a modular production line. Two product variants share five stations and four intermediate single-product buffers. Variant A passes through the assembly station without insertion; variant B requires an insert operation.
+La ligne traite deux variantes de produit sur un même parcours. La variante A traverse le poste d'assemblage sans insertion, tandis que la variante B nécessite l'ajout d'un insert. Quatre tampons intermédiaires permettent de gérer les transferts entre les stations.
 
-The main engineering challenge is to maintain unique product ownership and process history through confirmed transfers, faults and controlled restarts, while preventing the release of unvalidated products. The coordinated recovery strategy will be evaluated against a stop-and-purge reference strategy under equivalent protective conditions.
+L'un des objectifs principaux est de reprendre la production après un défaut tout en conservant l'identité et l'état des pièces. Deux stratégies seront comparées : la reprise coordonnée et l'arrêt avec purge.
 
 ```mermaid
 flowchart LR
-    S1["Identification"] --> B12["Buffer"]
-    B12 --> S2["Assembly"]
-    S2 --> B23["Buffer"]
-    B23 --> S3["Quality inspection"]
-    S3 --> B34["Buffer"]
-    B34 --> S4["Packaging"]
-    S4 --> B45["Buffer"]
-    B45 --> S5["Sorting"]
+    S1["Identification"] --> B12["Tampon"]
+    B12 --> S2["Assemblage"]
+    S2 --> B23["Tampon"]
+    B23 --> S3["Contrôle qualité"]
+    S3 --> B34["Tampon"]
+    B34 --> S4["Conditionnement"]
+    S4 --> B45["Tampon"]
+    B45 --> S5["Tri"]
 ```
 
-## Technical environment
+## Environnement technique
 
-| Area | Planned technology |
+| Domaine | Technologie |
 | --- | --- |
-| Engineering | Siemens TIA Portal V18 |
-| Programmable logic controller (PLC) | Siemens S7-1500, candidate CPU 1511-1 PN |
-| Virtual controller | S7-PLCSIM Advanced V5.0 |
-| Supervision and operator interface | Siemens WinCC Runtime Professional |
-| PLC programming | Ladder Diagram and Structured Control Language (SCL) |
-| Sequential specification | GRAFCET |
-| Industrial communication | Modbus TCP, OPC UA, MQTT; PROFINET IO on compatible physical equipment, subject to availability |
+| Ingénierie et programmation | Siemens TIA Portal V18, STEP 7 Professional |
+| Automate envisagé | SIMATIC S7-1500, CPU 1511-1 PN |
+| Langages et séquencement | Ladder, SCL, GRAFCET |
+| Banc virtuel | S7-PLCSIM Advanced V5.0 Update 2 |
+| Supervision | WinCC Runtime Professional V18 |
+| Communication industrielle | Modbus TCP, OPC UA, MQTT, PROFINET IO selon le matériel disponible |
 
-The controller choice, software compatibility and communication capabilities will be confirmed during the tooling audit and subsequent tests. The PLC retains control authority; data services do not command machine sequences or replace protective functions.
+## Avancement
 
-## Engineering approach
+- [x] Préparation du dépôt et de l'environnement de développement
+- [x] Organisation documentaire et sélection du cahier des charges
+- [ ] Audit de l'outillage et choix de l'automate
+- [ ] Analyse fonctionnelle, architecture et GRAFCET
+- [ ] Programmation des stations et suivi des produits
+- [ ] Supervision et communication industrielle
+- [ ] Intégration, essais et réception
 
-Requirements analysis, functional design, incremental implementation and verification follow an incremental V-model. Requirements are linked to tests and evidence. Product ownership, confirmed transfers, fault recovery and communication diagnostics are treated as core design functions.
+La cible principale (H0-E) comprend la validation de la ligne virtuelle, des échanges Modbus TCP, OPC UA et MQTT ainsi que du diagnostic de supervision. Les essais sur une station physique 24 V (H1) et sur des équipements PROFINET IO (H1-PN) dépendent du matériel disponible.
 
-The project uses the developed functional and technical specification, version 2.1 (24 November 2026, original document reference AFGX-CDCF-002). The [reference PDF](docs/requirements-v2.1.pdf) is available in the repository. Requirements and initial numerical targets remain subject to the requirements review. SHA-256: `b4a3d58c91988d491050158fcea36fb1fdd6e4aaf10954701668bd7b5a24bb2e`.
+## Démarche
 
-## Acceptance objectives
+Développement suivant un cycle en V incrémental : analyse des exigences, conception, programmation, intégration et essais. Les fonctions sont développées et testées progressivement, avec une attention particulière aux transferts de pièces, aux interverrouillages et à la gestion des défauts.
 
-| Level | Scope | Status |
-| --- | --- | --- |
-| H0 | Fully virtual production line | Planned |
-| H0-E | Virtual line with industrial communication and supervisory diagnostics | Primary acceptance target |
-| H1 | One physical 24 V station | Conditional on equipment |
-| H1-PN | Physical PROFINET IO validation | Conditional on equipment |
+## Documentation
 
-The virtual controller startup test is only part of the tooling acceptance test (TC-01). External communication capabilities require individual verification.
-
-## Project status
-
-| Work | Status |
+| Document | Contenu |
 | --- | --- |
-| Repository setup | Complete |
-| Requirements review and reference document | In progress |
-| Tooling validation and controller selection | Planned |
-| Functional design and PLC implementation | Planned |
-| Supervision and industrial communication | Planned |
-| Verification and acceptance tests | Planned |
+| [Cahier des charges v2.1](docs/requirements-v2.1.pdf) | Besoin, architecture, exigences et critères de réception |
+| [Audit d'outillage](docs/tooling-audit.md) | Configuration du poste, versions logicielles et essais de la chaîne d'ingénierie |
 
-## Repository organization
+Les programmes automate, les interfaces de supervision et les résultats d'essais seront ajoutés au fur et à mesure du développement.
 
-Directories are introduced when their first deliverable is available:
+## English summary
 
-| Directory | Contents |
-| --- | --- |
-| `docs/` | Requirements, engineering decisions and technical documentation |
-| `captures/` | Relevant test evidence |
-| `plc/` | PLC source exports and selected TIA Portal archives |
-| `hmi/` | Operator interface deliverables |
-| `tests/` | Test procedures and results |
+Design and automation of a five-station production line handling two product variants. The project focuses on product tracking, confirmed transfers, fault recovery, WinCC supervision and industrial communication using Siemens TIA Portal V18.
 
-## Résumé en français
+Current work: tooling validation and PLC selection.
 
-Projet individuel de conception et de commande d'une ligne de production industrielle modulaire à cinq stations et quatre tampons intermédiaires. Deux variantes de produit partagent le même procédé.
-
-Le projet porte sur la traçabilité des pièces, la confirmation des transferts et la reprise contrôlée après défaut. La version 2.1 du cahier des charges étend le périmètre à la supervision et aux communications industrielles : Modbus TCP, OPC UA, MQTT et, sous réserve de matériel compatible, PROFINET IO. La cible de réception H0-E associe la ligne virtuelle et les communications industrielles. Les essais sur matériel réel restent conditionnels. Les choix techniques et les résultats seront confirmés par les essais.
-
-## Scope and safety
-
-This is an engineering learning project. Software operating states are not safety functions. Physical implementation requires a separate risk assessment and appropriate independent protective measures. Virtual and physical results are distinguished; no certification is claimed.
-
-## Author and license
-
-[HoraEmbedded](https://github.com/HoraEmbedded) | [MIT License](LICENSE) for original project contributions.
+[HoraEmbedded](https://github.com/HoraEmbedded) · [Licence MIT](LICENSE)
