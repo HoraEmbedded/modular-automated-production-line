@@ -6,7 +6,7 @@ Design and control of a five-station industrial production line with product tra
 
 This individual engineering project covers the design, programming, supervision, integration and validation of a modular production line. Two product variants share five stations and four intermediate single-product buffers. Variant A passes through the assembly station without insertion; variant B requires an insert operation.
 
-The main engineering challenge is to maintain unique product ownership and process history through confirmed transfers, faults and controlled restarts, while preventing the release of unvalidated products.
+The main engineering challenge is to maintain unique product ownership and process history through confirmed transfers, faults and controlled restarts, while preventing the release of unvalidated products. The coordinated recovery strategy will be evaluated against a stop-and-purge reference strategy under equivalent protective conditions.
 
 ```mermaid
 flowchart LR
@@ -40,6 +40,17 @@ Requirements analysis, functional design, incremental implementation and verific
 
 The project uses the developed functional and technical specification, version 2.1 (24 November 2026, original document reference AFGX-CDCF-002). Publication of the reference PDF is pending; requirements and initial numerical targets are subject to review.
 
+## Acceptance objectives
+
+| Level | Scope | Status |
+| --- | --- | --- |
+| H0 | Fully virtual production line | Planned |
+| H0-E | Virtual line with industrial communication and supervisory diagnostics | Primary acceptance target |
+| H1 | One physical 24 V station | Conditional on equipment |
+| H1-PN | Physical PROFINET IO validation | Conditional on equipment |
+
+The virtual controller startup test is only part of the tooling acceptance test (TC-01). External communication capabilities require individual verification.
+
 ## Project status
 
 | Work | Status |
@@ -67,7 +78,7 @@ Directories are introduced when their first deliverable is available:
 
 Projet individuel de conception et de commande d'une ligne de production industrielle modulaire à cinq stations et quatre tampons intermédiaires. Deux variantes de produit partagent le même procédé.
 
-Le projet porte sur la traçabilité des pièces, la confirmation des transferts et la reprise contrôlée après défaut. La version 2.1 du cahier des charges étend le périmètre à la supervision et aux communications industrielles : Modbus TCP, OPC UA, MQTT et, sous réserve de matériel compatible, PROFINET IO. Les choix techniques et les résultats seront confirmés par les essais.
+Le projet porte sur la traçabilité des pièces, la confirmation des transferts et la reprise contrôlée après défaut. La version 2.1 du cahier des charges étend le périmètre à la supervision et aux communications industrielles : Modbus TCP, OPC UA, MQTT et, sous réserve de matériel compatible, PROFINET IO. La cible de réception H0-E associe la ligne virtuelle et les communications industrielles. Les essais sur matériel réel restent conditionnels. Les choix techniques et les résultats seront confirmés par les essais.
 
 ## Scope and safety
 
