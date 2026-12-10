@@ -63,23 +63,23 @@ Configuration du test : SIMATIC S7-1500, CPU 1511-1 PN (6ES7511-1AL03-0AB0), fir
 | Démarrage de l'instance virtuelle | Instance disponible | OK : ProductionLineTest, S7-1500, STOP |
 | Chargement depuis TIA Portal | Chargement réussi | OK : 0 erreur, 0 avertissement |
 | Démarrage CPU | Démarrage après chargement | OK : démarrage confirmé par TIA Portal |
-| Mise en ligne | CPU en RUN, adresse effective | À vérifier |
+| Mise en ligne | CPU en RUN, adresse effective | OK : RUN, 172.22.10.10 |
 | Connexion WinCC | Échange de variables | À réaliser |
 | Connexion de l'émulateur d'E/S | Échange de données | À réaliser |
 
 Compilation matérielle : avertissement relatif à l'absence de protection par mot de passe de l'écran CPU. Non bloquant pour le banc virtuel ; à traiter avant une éventuelle mise en service physique.
 
-Instance ProductionLineTest créée en mode PLCSIM (Softbus). Adresse initiale affichée : 192.168.0.1. Adresse de projet : 172.22.10.10/24, à vérifier après chargement.
+Instance ProductionLineTest créée en mode PLCSIM (Softbus). Adresse initiale affichée : 192.168.0.1. Après chargement : connexion en ligne à 172.22.10.10, CPU en RUN (voyant vert).
 
 Premier chargement : confirmation du mot de passe des données confidentielles dans Load preview, puis chargement réussi sans désactivation des protections. Certificats, configuration matérielle, connexions, routage, bloc Main et table de variables chargés. Démarrage confirmé dans le journal TIA Portal.
 
-TC-01 : en cours.
+Bilan du 10 décembre 2026 : premier essai de démarrage validé. TC-01 reste en cours (échanges HMI et émulateur à réaliser).
 
 ## 5. Essais de communication
 
 | Liaison | Vérification | État |
 | --- | --- | --- |
-| TIA Portal / automate virtuel | Chargement et mise en ligne | Chargement OK ; mise en ligne à vérifier |
+| TIA Portal / automate virtuel | Chargement et mise en ligne | OK : chargement et mise en ligne |
 | WinCC / automate | Lecture et écriture de variables | À réaliser |
 | Modbus TCP | Lecture d'un registre | À réaliser |
 | OPC UA | Exploration et lecture d'une variable | À réaliser |
@@ -88,5 +88,4 @@ TC-01 : en cours.
 
 ## 6. Points à traiter
 
-- Vérifier l'état RUN et l'adresse IP en ligne (risques R-09 et R-21).
 - Compléter les essais de communication lors de l'intégration des services.
