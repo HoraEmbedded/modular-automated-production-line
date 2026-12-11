@@ -1,0 +1,65 @@
+# Plan de réalisation
+
+Référence : AFGX-CDCF-002 v2.1, §23–24. Cible H0-E. Méthode : [ADR-003](architecture-decisions.md).
+
+## Charge prévisionnelle
+
+| Lot | Travaux | Charge (h) | Jalon associé |
+|---|---|---:|---|
+| WP0 | Cadrage et outillage | 20 | J0 |
+| WP1 | Architecture, GRAFCET, données et E/S | 45 | J1 |
+| WP2 | Blocs, suivi des pièces et transferts | 50 | J2 |
+| WP3 | S1, S2 et recettes | 50 | J2 |
+| WP4 | S3 et qualité | 40 | J3 |
+| WP5 | S4, S5 et tampons | 50 | J4 |
+| WP6 | Modes, défauts et reprise | 45 | J4 |
+| WP7 | Supervision WinCC | 50 | J5 |
+| WP8 | Banc d'essais et mesures | 35 | J5 |
+| WP-COM | Communication industrielle | 140 | J6 |
+| WP9 | Réception, documentation et livraison | 75 | J6, J9 |
+| **Total** | | **600** | |
+
+Socle H0 : 460 h ; communication : 140 h. Réserve de 25 % : 150 h. Enveloppe totale : 750 h. Capacité indicative : 20 h/semaine, soit 30 semaines de charge et 37,5 semaines avec réserve, avant déduction des travaux réalisés. H1 et H1-PN restent conditionnels.
+
+## Ordonnancement
+
+```mermaid
+flowchart TD
+  A[WP0 Cadrage] --> B[WP1 Architecture]
+  B --> C[WP2 Blocs et transferts]
+  C --> D[WP3 S1 et S2]
+  D --> E[WP4 S3]
+  E --> F[WP5 S4 et S5]
+  F --> G[WP6 Défauts et reprise]
+  D --> H[WP7 Supervision]
+  G --> I[WP8 Essais]
+  H --> I
+  I --> J[WP-COM Communication]
+  J --> K[WP9 Réception et livraison]
+```
+
+Les travaux de supervision commencent avec les premières stations ; les essais sont intégrés à chaque incrément. Le schéma indique un ordre logique, non des dates contractuelles ni un calcul de chemin critique.
+
+## Jalons
+
+| Jalon | Critère de passage |
+|---|---|
+| J0 | Besoins, périmètre et risques cadrés |
+| J1 | Architecture et interfaces définies |
+| J2 | S1 et S2 vérifiées |
+| J3 | S3 vérifiée |
+| J4 | Ligne intégrée |
+| J5 | Campagne d'essais préparée |
+| J6 | Réception virtuelle évaluée |
+| J7 / J8 | Revue matérielle et réception physique, conditionnelles |
+| J9 | Dossier de livraison complet |
+
+## Suivi
+
+- Avant réalisation : besoin, E/S, conditions de fonctionnement, défauts et critères d'essai définis.
+- À la fin : code versionné, essais exécutés, preuves référencées et anomalies traitées.
+- Revue hebdomadaire : charge prévue et réelle, travaux terminés, blocages et prochaines actions.
+- Révision aux jalons si la dérive cumulée dépasse 15 % ; alerte si plus de 50 % de la réserve est consommée avant J4.
+- En cas de retard, réduire le périmètre O, C puis S ; conserver les essais M et E.
+
+Écart de charge = heures réelles − heures prévues ; estimation PERT = (O + 4M + P)/6. Les estimations sont révisées selon les résultats et la disponibilité réelle.
