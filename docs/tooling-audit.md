@@ -1,7 +1,7 @@
 # Audit d'outillage
 
 **Date :** 10-11 décembre 2026  
-**État :** en cours
+**État :** TC-01 — essais fonctionnels locaux validés
 
 Référence : [cahier des charges v2.1](requirements-v2.1.pdf), AFGX-CDCF-002.
 
@@ -35,7 +35,7 @@ Objectif : vérifier la chaîne d'ingénierie avant le développement de la lign
 | Factory I/O | 2.5.10 |
 | Automation License Manager | V6.2 SP5 |
 
-Licences Siemens disponibles. Capacité PowerTags à relever lors de la configuration WinCC.
+Licences Siemens disponibles selon le relevé local. Capacité PowerTags et durée des licences non relevées ; à contrôler avant dimensionnement de la supervision. Services de simulation WinCC démarrés et arrêtés correctement lors de l'essai.
 
 ## 3. Réseau
 
@@ -67,7 +67,7 @@ Configuration du test : SIMATIC S7-1500, CPU 1511-1 PN (6ES7511-1AL03-0AB0), fir
 | Lecture et écriture depuis TIA | Variable Int modifiée à 42 | OK (validation locale) |
 | Connexion WinCC | Échange de variables | OK : lecture 42, écriture 17 |
 | Connexion Factory I/O | Pilote connecté à l'instance virtuelle | OK |
-| Échange avec l'émulateur d'E/S | Entrée et sortie vérifiées | À réaliser |
+| Échange avec l'émulateur d'E/S | Entrée et sortie vérifiées | OK : 0 → 1 → 0, sans forçage |
 
 Compilation matérielle : avertissement relatif à l'absence de protection par mot de passe de l'écran CPU. Non bloquant pour le banc virtuel ; à traiter avant une éventuelle mise en service physique.
 
@@ -86,7 +86,19 @@ Compilation et démarrage de WinCC Runtime Professional Simulation réussis. Lia
 | PLC vers WinCC | 42 | 42 | OK |
 | WinCC vers PLC | 17 | 17 | OK |
 
-Aucune erreur de communication observée. Factory I/O 2.5.10 : connexion au simulateur validée avec le pilote Siemens S7-PLCSIM, modèle S7-1500 (Advanced). TC-01 reste en cours : échanges d'entrées-sorties à vérifier.
+Aucune erreur de communication observée. Factory I/O 2.5.10 : connexion au simulateur validée avec le pilote Siemens S7-PLCSIM, modèle S7-1500 (Advanced).
+
+### Essai fonctionnel de l'émulateur
+
+Modules DI 16x24VDC BA (slot 2), DQ 16x24VDC/0.5A BA (slot 3). Compilation et chargement matériel/logiciel réussis. Pilote Siemens S7-PLCSIM connecté à ProductionLineTest ; scène minimale avec bouton-poussoir NO et voyant. Dans OB1, une bobine standard affecte l'état de `TestSensor` (%I0.0) à `TestActuator` (%Q0.0).
+
+| Stimulus | Entrée observée | Sortie observée | Voyant | Verdict |
+| --- | --- | --- | --- | --- |
+| Bouton relâché | 0 | 0 | Éteint | OK |
+| Bouton appuyé | 1 | 1 | Allumé | OK |
+| Bouton relâché | 0 | 0 | Éteint | OK |
+
+Séquence confirmée sur le banc local sans forçage ; état actif observé dans la surveillance OB1 et la scène. Aucun délai de réponse mesuré. Références de commande des modules non relevées.
 
 ## 5. Essais de communication
 
@@ -94,11 +106,14 @@ Aucune erreur de communication observée. Factory I/O 2.5.10 : connexion au simu
 | --- | --- | --- |
 | TIA Portal / automate virtuel | Chargement et mise en ligne | OK : chargement et mise en ligne |
 | WinCC / automate | Lecture et écriture de variables | OK (simulation locale) |
+| Factory I/O / automate | Entrée et sortie binaires | OK (simulation locale) |
 | Modbus TCP | Lecture d'un registre | À réaliser |
 | OPC UA | Exploration et lecture d'une variable | À réaliser |
 | MQTT | Publication et réception d'un message | À réaliser |
 | PROFINET IO | Échange cyclique d'E/S physiques | Selon le matériel disponible |
 
-## 6. Points à traiter
+## 6. Conclusion TC-01
 
-- Compléter les essais de communication lors de l'intégration des services.
+Compilation, chargement, démarrage et échanges élémentaires avec WinCC et Factory I/O validés. Les essais sont réalisés sur le banc virtuel local ; ils ne constituent pas une validation du procédé complet.
+
+Limites à traiter lors de l'intégration : capacité PowerTags, compatibilité Windows officiellement prise en charge, configuration TCP/IP et isolement N0, puis essais des protocoles industriels prévus. Le rôle Hyper-V complet n'a pas été confirmé ; aucun conflit de simulation observé. Le choix de famille CPU sera formalisé dans ADR-001.

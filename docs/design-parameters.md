@@ -129,3 +129,19 @@ Sources : [niveaux d'accès S7-1500](https://docs.tia.siemens.cloud/r/en-us/v20/
 Fréquence nominale d'actualisation : f = 1/T, avec T en secondes et f en Hz. Un cycle de 1 s correspond à 1 Hz ; le cycle effectif de l'écran de test n'a pas été relevé. Aucun objectif de latence pour cet essai manuel.
 
 Résultats dans l'[audit d'outillage](tooling-audit.md).
+
+## 9. Essai d'entrées-sorties simulées
+
+| Paramètre | Valeur vérifiée | Justification |
+| --- | --- | --- |
+| Module DI | DI 16x24VDC BA, slot 2 | 16 voies numériques, deux octets |
+| Module DQ | DQ 16x24VDC/0.5A BA, slot 3 | 16 voies numériques, deux octets |
+| Plages | %I0.0 à %I1.7 ; %Q0.0 à %Q1.7 | Adresses automatiques relevées dans TIA |
+| Mémoire image | Automatic update | Échanges cycliques avec OB1 |
+| TestSensor | Bool, %I0.0 | Première voie, bouton momentané |
+| TestActuator | Bool, %Q0.0 | Première voie, voyant |
+| Règle de test | Q = I | Contact normalement ouvert et bobine standard ; pas de mémorisation |
+
+Pour une voie k (0 à 15), de départ A en octets : octet = A + floor(k/8), bit = k mod 8. Pour k = 0 et A = 0, adresse 0.0. Les zones I et Q sont indépendantes. Les caractéristiques 24 VDC et 0,5 A sont nominales pour les modules physiques, non mesurées en simulation. Ces modules sont des éléments du banc temporaire, pas un choix de dimensionnement définitif.
+
+Pilote Factory I/O : Siemens S7-PLCSIM, modèle S7-1500 (Advanced), instance ProductionLineTest. [Documentation du pilote](https://docs.factoryio.com/manual/drivers/s7-plcsim/). Résultat de la séquence 0 → 1 → 0 dans l'[audit](tooling-audit.md).
