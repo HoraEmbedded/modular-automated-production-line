@@ -66,7 +66,8 @@ Configuration du test : SIMATIC S7-1500, CPU 1511-1 PN (6ES7511-1AL03-0AB0), fir
 | Mise en ligne | CPU en RUN, adresse effective | OK : RUN, 172.22.10.10 |
 | Lecture et écriture depuis TIA | Variable Int modifiée à 42 | OK (validation locale) |
 | Connexion WinCC | Échange de variables | OK : lecture 42, écriture 17 |
-| Connexion de l'émulateur d'E/S | Échange de données | À réaliser |
+| Connexion Factory I/O | Pilote connecté à l'instance virtuelle | OK |
+| Échange avec l'émulateur d'E/S | Entrée et sortie vérifiées | À réaliser |
 
 Compilation matérielle : avertissement relatif à l'absence de protection par mot de passe de l'écran CPU. Non bloquant pour le banc virtuel ; à traiter avant une éventuelle mise en service physique.
 
@@ -85,7 +86,7 @@ Compilation et démarrage de WinCC Runtime Professional Simulation réussis. Lia
 | PLC vers WinCC | 42 | 42 | OK |
 | WinCC vers PLC | 17 | 17 | OK |
 
-Aucune erreur de communication observée. TC-01 reste en cours : connexion et échanges avec l'émulateur à vérifier.
+Aucune erreur de communication observée. Factory I/O 2.5.10 : connexion au simulateur validée avec le pilote Siemens S7-PLCSIM, modèle S7-1500 (Advanced). TC-01 reste en cours : échanges d'entrées-sorties à vérifier.
 
 ## 5. Essais de communication
 
