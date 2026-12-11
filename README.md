@@ -25,7 +25,7 @@ flowchart LR
 | Domaine | Technologie |
 | --- | --- |
 | Ingénierie et programmation | Siemens TIA Portal V18, STEP 7 Professional |
-| Automate envisagé | SIMATIC S7-1500, CPU 1511-1 PN |
+| Automate retenu | SIMATIC S7-1500, CPU 1511-1 PN, firmware V3.0 |
 | Langages et séquencement | Ladder, SCL, GRAFCET |
 | Banc virtuel | S7-PLCSIM Advanced V5.0 Update 2 |
 | Supervision | WinCC Runtime Professional V18 |
@@ -35,7 +35,7 @@ flowchart LR
 
 - [x] Préparation du dépôt et de l'environnement de développement
 - [x] Organisation documentaire et sélection du cahier des charges
-- [ ] Audit de l'outillage et choix de l'automate
+- [x] Audit de l'outillage et choix de l'automate
 - [ ] Analyse fonctionnelle, architecture et GRAFCET
 - [ ] Programmation des stations et suivi des produits
 - [ ] Supervision et communication industrielle
@@ -53,6 +53,7 @@ Développement suivant un cycle en V incrémental : analyse des exigences, conce
 | --- | --- |
 | [Cahier des charges v2.1](docs/requirements-v2.1.pdf) | Besoin, architecture, exigences et critères de réception |
 | [Audit d'outillage](docs/tooling-audit.md) | Configuration du poste, versions logicielles et essais de la chaîne d'ingénierie |
+| [ADR-001 : choix de l'automate](docs/adr-001-plc-selection.md) | Comparaison des parcours et décision d'architecture |
 | [Référentiel technique](docs/design-parameters.md) | Paramètres de conception, caractéristiques, calculs et justification des choix |
 
 Les programmes automate, les interfaces de supervision et les résultats d'essais seront ajoutés au fur et à mesure du développement.
@@ -61,6 +62,6 @@ Les programmes automate, les interfaces de supervision et les résultats d'essai
 
 Design and automation of a five-station production line handling two product variants. The project focuses on product tracking, confirmed transfers, fault recovery, WinCC supervision and industrial communication using Siemens TIA Portal V18.
 
-Current work: tooling validation and PLC selection.
+Local PLC, HMI and emulator integration validated. Selected virtual platform: S7-1500 with PLCSIM Advanced. Current work: architecture and project organization.
 
 [HoraEmbedded](https://github.com/HoraEmbedded) · [Licence MIT](LICENSE)

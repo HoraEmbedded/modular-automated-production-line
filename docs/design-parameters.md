@@ -29,7 +29,7 @@ Une capacité de tampon supérieure nécessiterait d'adapter le suivi des pièce
 | WinCC Runtime Professional | V18 | Supervision, commandes opérateur, alarmes et suivi des données de production sur PC. |
 | Factory I/O | V2.5.10 | Émulation visuelle des capteurs et actionneurs, en complément du banc de test logique. Utilisation à confirmer selon les besoins de la maquette. |
 
-Le choix de famille d'automate sera justifié après le premier essai : S7-1200 avec PLCSIM standard ou S7-1500 avec PLCSIM Advanced. La comparaison portera notamment sur la compatibilité des outils, les ressources et les communications nécessaires.
+Le S7-1500 avec PLCSIM Advanced est retenu pour le parcours virtuel H0-E. Voir [ADR-001](adr-001-plc-selection.md).
 
 ## 3. Automate du banc de test
 
@@ -42,7 +42,7 @@ Le choix de famille d'automate sera justifié après le premier essai : S7-1200 
 | Temps d'opération binaire | 25 ns (catalogue TIA V18) | Indication de performance élémentaire ; ne représente pas le temps de cycle du programme. |
 | Interface PROFINET | 1 interface RT/IRT, 2 ports | Communication industrielle ; deux ports appartenant à la même interface. |
 
-Ces capacités sont des caractéristiques constructeur, et non des objectifs de dimensionnement. La CPU 1511-1 PN est une candidate de départ ; une CPU 1513 ou 1515 ne sera envisagée que si les ressources ou fonctionnalités requises le justifient. L'occupation mémoire et le temps de cycle seront mesurés sur le programme développé.
+Ces capacités sont des caractéristiques constructeur, et non des objectifs de dimensionnement. La CPU 1511-1 PN est retenue pour le développement virtuel ; une CPU 1513 ou 1515 ne sera envisagée que si les ressources ou fonctionnalités requises le justifient. L'occupation mémoire et le temps de cycle seront mesurés sur le programme développé.
 
 Le firmware V3.0 correspond à la configuration disponible dans TIA V18 et à la génération prise en charge par PLCSIM Advanced V5.0. Un firmware ultérieur n'est pas retenu pour cet essai sans vérification de compatibilité.
 

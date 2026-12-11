@@ -116,4 +116,4 @@ Séquence confirmée sur le banc local sans forçage ; état actif observé dans
 
 Compilation, chargement, démarrage et échanges élémentaires avec WinCC et Factory I/O validés. Les essais sont réalisés sur le banc virtuel local ; ils ne constituent pas une validation du procédé complet.
 
-Limites à traiter lors de l'intégration : capacité PowerTags, compatibilité Windows officiellement prise en charge, configuration TCP/IP et isolement N0, puis essais des protocoles industriels prévus. Le rôle Hyper-V complet n'a pas été confirmé ; aucun conflit de simulation observé. Le choix de famille CPU sera formalisé dans ADR-001.
+Limites à traiter lors de l'intégration : capacité PowerTags, compatibilité Windows officiellement prise en charge, configuration TCP/IP et isolement N0, puis essais des protocoles industriels prévus. Le rôle Hyper-V complet n'a pas été confirmé ; aucun conflit de simulation observé. Le choix de famille CPU est formalisé dans [ADR-001](adr-001-plc-selection.md).
