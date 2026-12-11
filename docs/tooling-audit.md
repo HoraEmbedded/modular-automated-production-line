@@ -118,4 +118,4 @@ Compilation, chargement, démarrage et échanges élémentaires avec WinCC et Fa
 
 Limites à traiter lors de l'intégration : capacité PowerTags, compatibilité Windows officiellement prise en charge, configuration TCP/IP et isolement N0, puis essais des protocoles industriels prévus. Le rôle Hyper-V complet n'a pas été confirmé ; aucun conflit de simulation observé. Le choix de famille CPU est formalisé dans [ADR-001](adr-001-plc-selection.md).
 
-Revue de fin de Mission 0 bis : les risques d'outillage R-09 et R-21 sont partiellement réduits par TC-01 et restent ouverts jusqu'aux vérifications complémentaires ci-dessus.
+Revue de fin de Mission 0 bis : R-09 (incompatibilité des outils) est partiellement réduit par TC-01. R-21 (compatibilité des moyens de simulation avec les protocoles industriels) reste ouvert ; les échanges locaux ne démontrent pas l'exécution de ces protocoles. Vérification du parcours à J1 (AFG-103), puis essais COM applicables.

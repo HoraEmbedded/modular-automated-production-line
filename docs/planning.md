@@ -34,11 +34,16 @@ flowchart TD
   D --> H[WP7 Supervision]
   G --> I[WP8 Essais]
   H --> I
-  I --> J[WP-COM Communication]
-  J --> K[WP9 Réception et livraison]
+  A --> J[WP-COM étude et compatibilité]
+  J --> B
+  D --> L[WP-COM intégration progressive]
+  F --> L
+  L --> I
+  I --> M[WP-COM FAT-COM]
+  M --> K[WP9 Réception et livraison]
 ```
 
-Les travaux de supervision commencent avec les premières stations ; les essais sont intégrés à chaque incrément. Le schéma indique un ordre logique, non des dates contractuelles ni un calcul de chemin critique.
+La compatibilité des services et le parcours réseau sont étudiés dès J0/J1 (COM-A). La supervision et l'intégration des protocoles progressent à partir des premières liaisons API/WinCC ; J4 confirme les données exposées. Les procédures COM sont prêtes à J5, le FAT-COM est exécuté avant la décision H0-E à J6. Les trois parties de WP-COM représentent ensemble 140 h, sans charge supplémentaire. Le schéma montre les dépendances de préparation et de validation, non des dates contractuelles ni un calcul de chemin critique.
 
 ## Jalons
 
@@ -55,6 +60,8 @@ Les travaux de supervision commencent avec les premières stations ; les essais 
 | J9 | Dossier de livraison complet |
 
 ## Suivi
+
+Au terme de la Mission 0 bis (11 décembre 2026), environ 5 h ont été consommées sur les 20 h de WP0 (25 %). Le budget disponible est de 15 h ; l'estimation PERT de la Mission 1 est de 10 h, comprise dans WP0. Le reste à faire est réévalué à J0, sans assimiler les heures consommées au travail acquis.
 
 - Avant réalisation : besoin, E/S, conditions de fonctionnement, défauts et critères d'essai définis.
 - À la fin : code versionné, essais exécutés, preuves référencées et anomalies traitées.
