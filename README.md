@@ -45,7 +45,7 @@ La cible principale (H0-E) comprend la validation de la ligne virtuelle, des éc
 
 ## Démarche
 
-Développement suivant un cycle en V incrémental : analyse des exigences, conception, programmation, intégration et essais. Les fonctions sont développées et testées progressivement, avec une attention particulière aux transferts de pièces, aux interverrouillages et à la gestion des défauts.
+Développement suivant un [cycle en V incrémental](docs/architecture-decisions.md) : les essais sont préparés dès la conception, puis les fonctions sont réalisées et vérifiées progressivement. Le [plan de réalisation](docs/planning.md) définit les charges, les dépendances et les critères de passage. Les travaux sont suivis dans les [Issues](https://github.com/HoraEmbedded/modular-automated-production-line/issues).
 
 ## Documentation
 
@@ -55,6 +55,8 @@ Développement suivant un cycle en V incrémental : analyse des exigences, conce
 | [Audit d'outillage](docs/tooling-audit.md) | Configuration du poste, versions logicielles et essais de la chaîne d'ingénierie |
 | [ADR-001 : choix de l'automate](docs/adr-001-plc-selection.md) | Comparaison des parcours et décision d'architecture |
 | [ADR-002 : organisation du dépôt](docs/adr-002-repository-structure.md) | Structure des livrables et règles de versionnement |
+| [Registre des décisions techniques](docs/architecture-decisions.md) | ADR-003 et décisions suivantes |
+| [Plan de réalisation](docs/planning.md) | Lots, jalons et suivi des charges |
 | [Référentiel technique](docs/design-parameters.md) | Paramètres de conception, caractéristiques, calculs et justification des choix |
 
 Les livrables sont ajoutés progressivement dans `plc/`, `hmi/`, `simulation/`, `communications/` et `tests/`, selon leur réalisation. Les projets TIA de travail restent hors dépôt.
@@ -63,6 +65,6 @@ Les livrables sont ajoutés progressivement dans `plc/`, `hmi/`, `simulation/`, 
 
 Design and automation of a five-station production line handling two product variants. The project focuses on product tracking, confirmed transfers, fault recovery, WinCC supervision and industrial communication using Siemens TIA Portal V18.
 
-Local PLC, HMI and emulator integration validated. Selected virtual platform: S7-1500 with PLCSIM Advanced. Current work: architecture and project organization.
+Local PLC, HMI and emulator integration validated. Selected virtual platform: S7-1500 with PLCSIM Advanced. Current work: project planning and requirements definition.
 
 [HoraEmbedded](https://github.com/HoraEmbedded) · [Licence MIT](LICENSE)
