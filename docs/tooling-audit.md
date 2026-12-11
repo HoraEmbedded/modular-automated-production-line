@@ -64,6 +64,7 @@ Configuration du test : SIMATIC S7-1500, CPU 1511-1 PN (6ES7511-1AL03-0AB0), fir
 | Chargement depuis TIA Portal | Chargement réussi | OK : 0 erreur, 0 avertissement |
 | Démarrage CPU | Démarrage après chargement | OK : démarrage confirmé par TIA Portal |
 | Mise en ligne | CPU en RUN, adresse effective | OK : RUN, 172.22.10.10 |
+| Lecture et écriture depuis TIA | Variable Int modifiée à 42 | OK (validation locale) |
 | Connexion WinCC | Échange de variables | À réaliser |
 | Connexion de l'émulateur d'E/S | Échange de données | À réaliser |
 
