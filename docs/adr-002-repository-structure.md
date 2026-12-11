@@ -35,4 +35,6 @@ Une organisation entièrement à la racine ne sépare pas les responsabilités ;
 - Vérification des secrets, licences et données sensibles avant diffusion des configurations et archives.
 - Lien entre exigences, conception, réalisation et essais. Le banc temporaire de TC-01 est documenté dans l'[audit](tooling-audit.md).
 
+Les ADR-001 et ADR-002 restent dans leurs fichiers historiques. À partir d'ADR-003, regrouper les nouvelles décisions dans `docs/architecture-decisions.md` : identifiant, date, contexte, choix, justification et conséquences, en quelques lignes par décision. Créer ce registre lors de la première nouvelle décision.
+
 Les règles de traitement Git sont définies dans [.gitignore](../.gitignore) et [.gitattributes](../.gitattributes).
