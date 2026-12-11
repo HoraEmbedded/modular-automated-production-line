@@ -45,7 +45,7 @@ La cible principale (H0-E) comprend la validation de la ligne virtuelle, des éc
 
 ## Démarche
 
-Développement suivant un [cycle en V incrémental](docs/architecture-decisions.md) : les essais sont préparés dès la conception, puis les fonctions sont réalisées et vérifiées progressivement. Le [plan de réalisation](docs/planning.md) définit les charges, les dépendances et les critères de passage. Les travaux sont suivis dans les [Issues](https://github.com/HoraEmbedded/modular-automated-production-line/issues).
+Développement suivant un [cycle en V incrémental](docs/architecture-decisions.md) : les essais sont préparés dès la conception, puis les fonctions sont réalisées et vérifiées progressivement. Le [plan de réalisation](docs/planning.md) définit les charges, les dépendances et les critères de passage. Les travaux sont suivis dans les [Issues](https://github.com/HoraEmbedded/modular-automated-production-line/issues) et le [tableau de bord AutoForge X](https://github.com/users/HoraEmbedded/projects/7/views/1).
 
 ## Documentation
 
