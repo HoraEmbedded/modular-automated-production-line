@@ -99,9 +99,9 @@ Configuration retenue dans l'assistant de sécurité TIA Portal, avant le premie
 | Niveau d'accès sans mot de passe | No access | Limiter les accès non autorisés lors du premier essai. |
 | Accès complet | Mot de passe | Réserver les modifications et interventions d'ingénierie aux accès autorisés. |
 
-Les niveaux Read access et HMI access offrent des droits sans mot de passe plus étendus ; leur utilisation sera évaluée selon les besoins de supervision. PUT/GET reste désactivé pour le premier essai. Les réglages spécifiques à OPC UA, Modbus TCP et MQTT seront traités avec les essais correspondants.
+Un mot de passe dédié au niveau HMI access est configuré dans le projet et associé à la liaison WinCC. Le niveau No access sans mot de passe est conservé. Cette séparation limite WinCC aux droits de supervision sans lui attribuer les droits d'ingénierie. PUT/GET reste désactivé pour le premier essai. Les réglages spécifiques à OPC UA, Modbus TCP et MQTT seront traités avec les essais correspondants.
 
-Vérification prévue : compilation, chargement, mise en ligne, puis échanges avec WinCC et contrôle des droits d'accès.
+Premier chargement sécurisé et mise en ligne réussis. Application de l'autorisation HMI et essais de communication à réaliser.
 
 Sources : [niveaux d'accès S7-1500](https://docs.tia.siemens.cloud/r/en-us/v20/functional-description-of-s7-1500-cpus-s7-1500/setting-the-operating-behavior-s7-1500/protection-security-s7-1500/settings-for-access-levels-s7-1500/what-you-should-know-about-the-access-levels-s7-1500).
 
