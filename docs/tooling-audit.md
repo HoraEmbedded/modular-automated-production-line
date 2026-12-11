@@ -1,6 +1,6 @@
 # Audit d'outillage
 
-**Date :** 10 décembre 2026  
+**Date :** 10-11 décembre 2026  
 **État :** en cours
 
 Référence : [cahier des charges v2.1](requirements-v2.1.pdf), AFGX-CDCF-002.
@@ -65,7 +65,7 @@ Configuration du test : SIMATIC S7-1500, CPU 1511-1 PN (6ES7511-1AL03-0AB0), fir
 | Démarrage CPU | Démarrage après chargement | OK : démarrage confirmé par TIA Portal |
 | Mise en ligne | CPU en RUN, adresse effective | OK : RUN, 172.22.10.10 |
 | Lecture et écriture depuis TIA | Variable Int modifiée à 42 | OK (validation locale) |
-| Connexion WinCC | Échange de variables | À réaliser |
+| Connexion WinCC | Échange de variables | OK : lecture 42, écriture 17 |
 | Connexion de l'émulateur d'E/S | Échange de données | À réaliser |
 
 Compilation matérielle : avertissement relatif à l'absence de protection par mot de passe de l'écran CPU. Non bloquant pour le banc virtuel ; à traiter avant une éventuelle mise en service physique.
@@ -74,14 +74,25 @@ Instance ProductionLineTest créée en mode PLCSIM (Softbus). Adresse initiale a
 
 Premier chargement : confirmation du mot de passe des données confidentielles dans Load preview, puis chargement réussi sans désactivation des protections. Certificats, configuration matérielle, connexions, routage, bloc Main et table de variables chargés. Démarrage confirmé dans le journal TIA Portal.
 
-Bilan du 10 décembre 2026 : premier essai de démarrage validé. TC-01 reste en cours (échanges HMI et émulateur à réaliser).
+Bilan du 10 décembre 2026 : premier essai de démarrage validé.
+
+### Essai WinCC du 11 décembre 2026
+
+Compilation et démarrage de WinCC Runtime Professional Simulation réussis. Liaison intégrée avec la CPU virtuelle en mode PLCSIM ; accès HMI dédié, communication sécurisée conservée.
+
+| Sens de l'échange | Valeur envoyée | Valeur reçue | Résultat |
+| --- | --- | --- | --- |
+| PLC vers WinCC | 42 | 42 | OK |
+| WinCC vers PLC | 17 | 17 | OK |
+
+Aucune erreur de communication observée. TC-01 reste en cours : connexion et échanges avec l'émulateur à vérifier.
 
 ## 5. Essais de communication
 
 | Liaison | Vérification | État |
 | --- | --- | --- |
 | TIA Portal / automate virtuel | Chargement et mise en ligne | OK : chargement et mise en ligne |
-| WinCC / automate | Lecture et écriture de variables | À réaliser |
+| WinCC / automate | Lecture et écriture de variables | OK (simulation locale) |
 | Modbus TCP | Lecture d'un registre | À réaliser |
 | OPC UA | Exploration et lecture d'une variable | À réaliser |
 | MQTT | Publication et réception d'un message | À réaliser |

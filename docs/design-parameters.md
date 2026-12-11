@@ -101,7 +101,7 @@ Configuration retenue dans l'assistant de sécurité TIA Portal, avant le premie
 
 Un mot de passe dédié au niveau HMI access est configuré dans le projet et associé à la liaison WinCC. Le niveau No access sans mot de passe est conservé. Cette séparation limite WinCC aux droits de supervision sans lui attribuer les droits d'ingénierie. PUT/GET reste désactivé pour le premier essai. Les réglages spécifiques à OPC UA, Modbus TCP et MQTT seront traités avec les essais correspondants.
 
-Premier chargement sécurisé et mise en ligne réussis. Application de l'autorisation HMI et essais de communication à réaliser.
+Premier chargement sécurisé, mise en ligne et échange bidirectionnel WinCC validés.
 
 Sources : [niveaux d'accès S7-1500](https://docs.tia.siemens.cloud/r/en-us/v20/functional-description-of-s7-1500-cpus-s7-1500/setting-the-operating-behavior-s7-1500/protection-security-s7-1500/settings-for-access-levels-s7-1500/what-you-should-know-about-the-access-levels-s7-1500).
 
@@ -114,3 +114,18 @@ Sources : [niveaux d'accès S7-1500](https://docs.tia.siemens.cloud/r/en-us/v20/
 | Accès en ligne | PLCSIM (Softbus) | Premier essai local sans reconfiguration du réseau Windows. Les champs IP du panneau de contrôle sont réservés au mode TCP/IP ; la configuration IP du projet reste inchangée. |
 
 [Manuel S7-PLCSIM Advanced V5.0](https://cache.industry.siemens.com/dl/files/110/109813110/att_1119149/v1/s7-plcsim_advanced_function_manual_en-US_en-US.pdf), §6.1.2.3.
+
+## 8. Essai de liaison HMI
+
+| Paramètre | Choix | Justification |
+| --- | --- | --- |
+| Variable automate | CommunicationTest.TestValue, Int | Entier signé de 16 bits (2 octets), suffisant pour l'essai sans nombre décimal. |
+| Plage Int | -32768 à 32767 | De -2^15 à 2^15 - 1. |
+| Valeur initiale / rémanence | 0 / désactivée | Point de départ connu, sans conservation nécessaire après redémarrage. |
+| Adressage | Symbolique, DB optimisé | Liaison intégrée Siemens, sans adresse absolue ni PUT/GET. |
+| Écran | Champ I/O bidirectionnel | Un seul objet pour vérifier lecture et écriture. |
+| Valeurs d'essai | 42 et 17 | Entiers arbitraires distincts, sans unité ; détection d'un affichage figé et distinction des deux sens. |
+
+Fréquence nominale d'actualisation : f = 1/T, avec T en secondes et f en Hz. Un cycle de 1 s correspond à 1 Hz ; le cycle effectif de l'écran de test n'a pas été relevé. Aucun objectif de latence pour cet essai manuel.
+
+Résultats dans l'[audit d'outillage](tooling-audit.md).
