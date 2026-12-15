@@ -6,6 +6,8 @@ Référence : [cahier des charges v2.1](requirements-v2.1.pdf). Les versions ins
 
 ## 1. Architecture du procédé
 
+La configuration C0 de la v2.1 est conservée ci-dessous comme référence historique. La cible modifiée de cadrage est définie après le tableau ; le gel technique intervient à J1.
+
 | Paramètre | Valeur | Origine et justification |
 | --- | --- | --- |
 | Stations | 5 | Cahier des charges, §3.1 : identification, assemblage, contrôle qualité, conditionnement et tri. Séparation des fonctions pour faciliter la coordination et les essais par station. |
@@ -18,7 +20,13 @@ Référence : [cahier des charges v2.1](requirements-v2.1.pdf). Les versions ins
 - Nombre de frontières de transfert : 9 - 1 = **8**, pour un parcours linéaire.
 - Encours maximal : 9 pièces, à raison d'une pièce par emplacement. Une réservation ne crée pas de pièce supplémentaire ; une pièce en transfert reste attribuée à sa source jusqu'à confirmation.
 
-Une capacité de tampon supérieure nécessiterait d'adapter le suivi des pièces et les règles de réservation.
+### Cible modifiée (CR-003 et CR-004)
+
+- Produit : module de fixation de câbles industriels ; A sans insert, B avec porte-repère amovible préassemblé. S2 installe l'insert de B, S3 vérifie indépendamment la conformité, S4 conditionne et S5 trie. Le module est passif ; pas d'impression ni de lecture de repère dans le procédé.
+- Quatre tampons de deux places chacun, demandés par Horacia. Hypothèse de conception : deux positions unitaires successives par tampon, ordre FIFO, présence et réservation par position.
+- Encours maximal cible : 5 × 1 + 4 × 2 = **13 pièces**. Huit interfaces entre modules et quatre frontières internes supplémentaires, soit **12 frontières** entre positions pour cette topologie.
+- Gain de capacité : (13 − 9)/9 × 100 = 44,44 %. Aucun gain de débit déduit.
+- À J1 : confirmer topologie, instrumentation, ressources, mode de pose de l'insert et représentation du procédé ; adapter les exigences, les essais et la charge. Le [registre CR](requirements.md#changements) conserve les écarts à la v2.1.
 
 ## 2. Environnement de développement
 
