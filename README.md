@@ -4,19 +4,19 @@ Conception et automatisation d'une ligne de production à cinq stations avec sui
 
 ## Présentation du projet
 
-La ligne traite deux variantes de produit sur un même parcours. La variante A traverse le poste d'assemblage sans insertion, tandis que la variante B nécessite l'ajout d'un insert. Quatre tampons intermédiaires permettent de gérer les transferts entre les stations.
+La ligne assemble et conditionne des modules de fixation et de repérage de câbles industriels. La variante A est un support standard ; la variante B reçoit un porte-repère amovible. Quatre tampons intermédiaires de deux places sont la cible de cadrage (13 pièces en cours au maximum). La topologie détaillée et les moyens de contrôle seront confirmés à J1. Le produit vise à faciliter le repérage et les interventions de maintenance.
 
 L'un des objectifs principaux est de reprendre la production après un défaut tout en conservant l'identité et l'état des pièces. Deux stratégies seront comparées : la reprise coordonnée et l'arrêt avec purge.
 
 ```mermaid
 flowchart LR
-    S1["Identification"] --> B12["Tampon"]
+    S1["Identification"] --> B12["Tampon 2 places"]
     B12 --> S2["Assemblage"]
-    S2 --> B23["Tampon"]
+    S2 --> B23["Tampon 2 places"]
     B23 --> S3["Contrôle qualité"]
-    S3 --> B34["Tampon"]
+    S3 --> B34["Tampon 2 places"]
     B34 --> S4["Conditionnement"]
-    S4 --> B45["Tampon"]
+    S4 --> B45["Tampon 2 places"]
     B45 --> S5["Tri"]
 ```
 
@@ -52,6 +52,7 @@ Développement suivant un [cycle en V incrémental](docs/architecture-decisions.
 | Document | Contenu |
 | --- | --- |
 | [Cahier des charges v2.1](docs/requirements-v2.1.pdf) | Besoin, architecture, exigences et critères de réception |
+| [Matrice des exigences et changements](docs/requirements.md) | Traçabilité initiale et décisions CR |
 | [Audit d'outillage](docs/tooling-audit.md) | Configuration du poste, versions logicielles et essais de la chaîne d'ingénierie |
 | [ADR-001 : choix de l'automate](docs/adr-001-plc-selection.md) | Comparaison des parcours et décision d'architecture |
 | [ADR-002 : organisation du dépôt](docs/adr-002-repository-structure.md) | Structure des livrables et règles de versionnement |
@@ -63,7 +64,7 @@ Les livrables sont ajoutés progressivement dans `plc/`, `hmi/`, `simulation/`, 
 
 ## English summary
 
-Design and automation of a five-station production line handling two product variants. The project focuses on product tracking, confirmed transfers, fault recovery, WinCC supervision and industrial communication using Siemens TIA Portal V18.
+Design and automation of a five-station assembly line for industrial cable management modules, with an optional removable identification insert. The project focuses on product tracking, confirmed transfers, fault recovery, WinCC supervision and industrial communication using Siemens TIA Portal V18.
 
 Local PLC, HMI and emulator integration validated. Selected virtual platform: S7-1500 with PLCSIM Advanced. Current work: project planning and requirements definition.
 
