@@ -142,16 +142,16 @@ Le budget de référence reste 600 h + 150 h de réserve. La prévision de 591 h
 
 ## Mission 2 : conception préliminaire (préparation J1)
 
-[Suivi de mission #13](https://github.com/HoraEmbedded/modular-automated-production-line/issues/13). Programme proposé le 16 décembre 2026, avant exécution. Cible : CR-003/004, hypothèse de deux positions série FIFO par tampon, 13 positions et 12 frontières à confirmer à J1.
+[Suivi de mission #13](https://github.com/HoraEmbedded/modular-automated-production-line/issues/13). Programme consolidé et validé le 16 décembre 2026, avant exécution. Cible : CR-003/004, hypothèse de deux positions série FIFO par tampon, 13 positions et 12 frontières à confirmer à J1.
 
 ### Estimation par étape
 
 | Étape | Travail et résultat attendu | O (h) | M (h) | P (h) | PERT (h) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 2.1 | GRAFCET, règles et temporisations | 2 | 3 | 4 | 3 |
-| 2.2 | S1, S2, transfert générique, topologie et tests préparés | 3 | 4 | 6 | 4,2 |
-| 2.3 | Dictionnaire E/S, polarités et dimensionnement | 2 | 3 | 5 | 3,2 |
-| 2.4 | Qualification des moyens et services, N0 et preuves | 4 | 6 | 12 | 6,7 |
+| 2.1 | GRAFCET, règles, priorités et temporisations | 2 | 3 | 4 | 3 |
+| 2.2 | S1, S2, transfert générique, FIFO, temps de traversée et tests préparés | 3 | 4 | 6 | 4,2 |
+| 2.3 | Dictionnaire E/S, polarités, validation des signaux et dimensionnement | 2 | 3 | 5 | 3,2 |
+| 2.4 | Qualification des moyens et services, N0, dépannage et non-régression | 4 | 6 | 12 | 6,7 |
 | 2.5 | Décision de parcours, revue et suivi | 1 | 2 | 3 | 2 |
 | **Total** | | **12** | **18** | **30** | **19** |
 
@@ -178,7 +178,7 @@ Répartition de 2.5 (O/M/P) : 1/1/2 h WP1, 0/1/1 h COM-A. Pas de double comptage
 
 ### Hypothèses et moyens à qualifier
 
-Bilan initial à vérifier : 26+4=30 entrées, 20+4=24 sorties pour 4 positions et 4 mouvements supplémentaires indépendants ; réserve et modules à confirmer après choix du modèle. Les 16 voies DI/DQ de TC-01 étaient temporaires. N0, licences, flux, parcours de secours et compatibilité à qualifier avant décision. Les exigences et tests C0 restent traçables ; critères modifiés explicites à J1.
+Bilan initial à vérifier : 26+4=30 entrées, 20+4=24 sorties pour 4 positions et 4 mouvements supplémentaires indépendants ; réserve et modules à confirmer après choix du modèle. Les 16 voies DI/DQ de TC-01 étaient temporaires. N0, licences, flux, parcours de secours et compatibilité à qualifier avant décision. Le porte-repère est fourni séparément et emboîté en S2 (hypothèse à confirmer à J1). Les performances calculées restent des estimations ; réserve E/S à justifier. Après modification du réseau, contrôler les liaisons locales affectées sans répéter l'ensemble de TC-01. Les exigences et tests C0 restent traçables ; critères modifiés explicites à J1.
 
 ### Critères de validation
 
