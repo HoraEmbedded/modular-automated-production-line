@@ -6,7 +6,7 @@ Référence : [AFGX-CDCF-002 v2.1](requirements-v2.1.pdf), §18 et annexe B. Mat
 
 Priorités : M (obligatoire H0), E (obligatoire H0-E), C (H1 conditionnel), C-PN (PROFINET matériel conditionnel), S (souhaitable), O (option).
 Méthodes : I (inspection), A (analyse), T (essai virtuel), P (essai physique).
-Statuts : À FAIRE, EN COURS, PASS, FAIL, BLOCKED, NA (motif obligatoire). Les lignes conditionnelles restent à instruire tant que leur activation n'est pas décidée. Un écart obligatoire applicable ne disparaît pas par changement de statut.
+Statuts : À FAIRE, EN COURS, PASS, FAIL, BLOCKED, NA (motif obligatoire). Applicabilité J0 : H0-E cible, H1/H1-PN non activés (pas de laboratoire), H2/H3 non retenus. Les neuf exigences C/C-PN et AFG-100 portent NA pour ce périmètre, réversibles après décision d'activation et revue matérielle. AFG-094 souhaitable reste À FAIRE. Les 129 M/E restent applicables. Un écart obligatoire applicable ne disparaît pas par changement de statut.
 
 ## Changements
 
@@ -21,7 +21,7 @@ CR-003 : capacité de deux pièces par tampon retenue pour le cadrage ; hypothè
 
 ## Matrice AFG
 
-Les champs preuve obtenue et version/date d'essai restent vides (\- = non disponible) sans preuve. Les résultats locaux TC-01 ne valident ni le procédé ni les communications externes. AFG-001 et AFG-079 restent EN COURS : audit partiel, licences et isolation à compléter. Date du relevé local : 10-11 décembre 2026. Le document d'audit est versionné ; la configuration de réception n'est pas encore figée.
+Hors décision d'applicabilité NA (référence de décision, non preuve d'essai), les champs preuve obtenue et version/date d'essai restent vides (\- = non disponible) sans preuve. Les résultats locaux TC-01 ne valident ni le procédé ni les communications externes. AFG-001 et AFG-079 restent EN COURS : audit partiel, licences et isolation à compléter. Date du relevé local : 10-11 décembre 2026. Le document d'audit est versionné ; la configuration de réception n'est pas encore figée.
 
 ### Périmètre et flux (§18.2)
 
@@ -152,11 +152,11 @@ Les champs preuve obtenue et version/date d'essai restent vides (\- = non dispon
 | ID | P | Composant | Méthode | Test | Preuve attendue | Preuve obtenue | Version / date | Statut |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | AFG-095 | M | Revue J7 | I | TC-49 | Activation physique interdite avant revue et levée des risques critiques | - | - | À FAIRE |
-| AFG-096 | C | Banc H1 | I/P | TC-49 | Schéma, nomenclature, repérage et compatibilité charges | - | - | À FAIRE |
-| AFG-097 | C | Banc H1 | P | TC-49 | Alimentation, protections et commandes vérifiées hors tension puis essai limité | - | - | À FAIRE |
-| AFG-098 | C | Banc H1 | P | TC-49 | Mesures physiques filtrage, mouvements et répétabilité | - | - | À FAIRE |
-| AFG-099 | C | SAT | I/P | TC-49 | PV local avec limites et réserves | - | - | À FAIRE |
-| AFG-100 | O | Extension matérielle | I/P | TC-49 | Dossier révisé et essais de l'extension si retenue | - | - | À FAIRE |
+| AFG-096 | C | Banc H1 | I/P | TC-49 | Schéma, nomenclature, repérage et compatibilité charges | [ADR-004 : périmètre](architecture-decisions.md) ; aucun essai physique | J0 / 16 déc. 2026 | NA |
+| AFG-097 | C | Banc H1 | P | TC-49 | Alimentation, protections et commandes vérifiées hors tension puis essai limité | [ADR-004 : périmètre](architecture-decisions.md) ; aucun essai physique | J0 / 16 déc. 2026 | NA |
+| AFG-098 | C | Banc H1 | P | TC-49 | Mesures physiques filtrage, mouvements et répétabilité | [ADR-004 : périmètre](architecture-decisions.md) ; aucun essai physique | J0 / 16 déc. 2026 | NA |
+| AFG-099 | C | SAT | I/P | TC-49 | PV local avec limites et réserves | [ADR-004 : périmètre](architecture-decisions.md) ; aucun essai physique | J0 / 16 déc. 2026 | NA |
+| AFG-100 | O | Extension matérielle | I/P | TC-49 | Dossier révisé et essais de l'extension si retenue | [ADR-004 : périmètre](architecture-decisions.md) ; aucun essai physique | J0 / 16 déc. 2026 | NA |
 
 ### Communications (§18.11)
 
@@ -172,11 +172,11 @@ Les champs preuve obtenue et version/date d'essai restent vides (\- = non dispon
 | AFG-108 | E | DB_Telemetry et Edge | T | COM-T35 | Provenance, session, séquence, qualité et horodatage corrects | - | - | À FAIRE |
 | AFG-109 | E | Supervision communications | T | COM-T37 | Heartbeat détecte source figée malgré valeurs constantes | - | - | À FAIRE |
 | AFG-110 | E | API et réseau | T | COM-T35 | Mesures de charge et latences avant/après activation | - | - | À FAIRE |
-| AFG-111 | C-PN | PROFINET IO | I/P | COM-T31 | Configuration IO Device, nom, modules et contrôleur | - | - | À FAIRE |
-| AFG-112 | C-PN | PROFINET IO | P | COM-T31 | Échanges cycliques E/S observés sur matériel | - | - | À FAIRE |
-| AFG-113 | C-PN | PROFINET IO | P | COM-T31 | Déconnexion, diagnostic, qualité et état de remplacement | - | - | À FAIRE |
-| AFG-114 | C-PN | PROFINET IO et API | P | COM-T31, COM-T38 | Reconnexion sans relance exigeant autorisation | - | - | À FAIRE |
-| AFG-115 | C-PN | PROFINET IO | I/P | COM-T31 | Preuve matérielle distincte d'un simple échange Ethernet | - | - | À FAIRE |
+| AFG-111 | C-PN | PROFINET IO | I/P | COM-T31 | Configuration IO Device, nom, modules et contrôleur | [ADR-004 : périmètre](architecture-decisions.md) ; aucun essai physique | J0 / 16 déc. 2026 | NA |
+| AFG-112 | C-PN | PROFINET IO | P | COM-T31 | Échanges cycliques E/S observés sur matériel | [ADR-004 : périmètre](architecture-decisions.md) ; aucun essai physique | J0 / 16 déc. 2026 | NA |
+| AFG-113 | C-PN | PROFINET IO | P | COM-T31 | Déconnexion, diagnostic, qualité et état de remplacement | [ADR-004 : périmètre](architecture-decisions.md) ; aucun essai physique | J0 / 16 déc. 2026 | NA |
+| AFG-114 | C-PN | PROFINET IO et API | P | COM-T31, COM-T38 | Reconnexion sans relance exigeant autorisation | [ADR-004 : périmètre](architecture-decisions.md) ; aucun essai physique | J0 / 16 déc. 2026 | NA |
+| AFG-115 | C-PN | PROFINET IO | I/P | COM-T31 | Preuve matérielle distincte d'un simple échange Ethernet | [ADR-004 : périmètre](architecture-decisions.md) ; aucun essai physique | J0 / 16 déc. 2026 | NA |
 | AFG-116 | E | Modbus TCP | T | COM-T32 | Client et serveur exécutés sur parcours identifié | - | - | À FAIRE |
 | AFG-117 | E | Modbus TCP | T | COM-T32 | Motifs connus pour offsets, longueurs, types et ordre des mots | - | - | À FAIRE |
 | AFG-118 | E | Modbus TCP | T | COM-T32 | Lectures 03, écritures 06 et 16 dans zone autorisée | - | - | À FAIRE |
