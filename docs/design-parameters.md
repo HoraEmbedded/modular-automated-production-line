@@ -13,6 +13,7 @@
 - [7. Préparation du banc virtuel](#7-préparation-du-banc-virtuel)
 - [8. Essai de liaison HMI](#8-essai-de-liaison-hmi)
 - [9. Essai d'entrées-sorties simulées](#9-essai-dentrées-sorties-simulées)
+- [10. Dimensionnement candidat des E/S](#10-dimensionnement-candidat-des-es)
 
 Paramètres de conception, caractéristiques utiles et calculs de dimensionnement. Les valeurs proposées sont révisées à partir des essais.
 
@@ -180,3 +181,18 @@ bit = k mod 8
 Pour `k = 0` et `A = 0`, adresse `0.0`. Les zones I et Q sont indépendantes. Les caractéristiques 24 VDC et 0,5 A sont nominales pour les modules physiques, non mesurées en simulation. Ces modules sont des éléments du banc temporaire, pas un choix de dimensionnement définitif.
 
 Pilote Factory I/O : Siemens S7-PLCSIM, modèle S7-1500 (Advanced), instance ProductionLineTest. [Documentation du pilote](https://docs.factoryio.com/manual/drivers/s7-plcsim/). Résultat de la séquence 0 → 1 → 0 dans l'[audit](tooling-audit.md).
+
+## 10. Dimensionnement candidat des E/S
+
+| Paramètre | Entrées | Sorties |
+| --- | ---: | ---: |
+| Besoin C0 | 26 | 20 |
+| CR-003 (positions/frontières supplémentaires) | +4 | +4 |
+| Besoin candidat | 30 | 24 |
+| Modules de 16 voies (proposition) | 3 | 2 |
+| Voies installées | 48 | 32 |
+| Voies libres | 18 | 8 |
+| Marge sur besoin | 60 % | 33,3 % |
+| Part libre des voies installées | 37,5 % | 25 % |
+
+Dimensionnement : ceil(besoin × 1,25 / 16), avec 25 % de marge sur besoin proposée et arrondi supérieur au module complet. Ce choix est à confirmer à J1 selon l'instrumentation de CR-004, le catalogue TIA et la compatibilité du modèle. Le [dictionnaire E/S](io-list.md) contient le mappage, les polarités et les propriétaires candidats. Les modules de TC-01 restent la configuration temporaire historique.

@@ -46,4 +46,7 @@ Le suivi pédagogique et les corrections détaillées sont conservés dans le ca
 | Priorités et reprise | Arbitrage explicite des événements, conservation du contexte et réconciliation avant reprise. | Étudié |
 | Actionneur linéaire | Extension et rétraction du vérin S2 ; distinction entre demandes et retours de position. | Étudié |
 
-Séance 2.1 validée le 16 décembre 2026. Conception détaillée et essais à venir.
+| Conception séquentielle | Topologie série, FIFO, séquences S1/S2, transfert générique et garde des ressources. | Étudié / conception revue |
+| Performances | Capacité, débit, traversée nominale et loi de Little sur les moyennes. | Étudié |
+
+Séances 2.1 et 2.2 validées le 16 décembre 2026. [Conception](design.md) revue ; gel J1 et essais à venir.

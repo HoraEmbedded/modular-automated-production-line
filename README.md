@@ -69,7 +69,8 @@ Développement suivant un [cycle en V incrémental](docs/architecture-decisions.
 | --- | --- |
 | [Cahier des charges v2.1](docs/requirements-v2.1.pdf) | Besoin, architecture, exigences et critères de réception |
 | [Matrice des exigences et changements](docs/requirements.md) | Traçabilité initiale et décisions CR |
-| [Conception préliminaire](docs/design.md) | Topologie, séquences S1/S2 et transfert générique en revue |
+| [Conception préliminaire](docs/design.md) | Topologie, séquences S1/S2 et transfert générique |
+| [Dictionnaire E/S](docs/io-list.md) | Signaux, adresses, polarités et dimensionnement candidats |
 | [Référentiel technique](docs/design-parameters.md) | Paramètres de conception, caractéristiques, calculs et justification des choix |
 
 ### Architecture et moyens

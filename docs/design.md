@@ -2,7 +2,7 @@
 
 [Accueil du projet](../README.md) · [Documentation](../README.md#documentation)
 
-**État :** proposition de conception, Mission 2. Revue pédagogique à venir ; gel technique à J1.
+**État :** conception préliminaire revue et validée en séance 2.2 ; gel technique à J1.
 
 Références : [CDC v2.1](requirements-v2.1.pdf) §3, 6–12, 18–19 ; [CR-003 et CR-004](requirements.md#changements) ; [paramètres T0](design-parameters.md).
 
@@ -161,4 +161,4 @@ Ces sommes ne comprennent pas tous les délais d'alimentation, d'éjection, de c
 | TC-21/22 | Conflits répétés et libération de ressource | Arbitrage documenté, retour de flux |
 | TC-44 | Insertion interrompue, RESET avec pièce présente | Pas de répétition aveugle |
 
-Critères candidats CR-003 à confirmer au gel J1. Aucun essai exécuté. Reste à détailler : alimentation de l'insert, représentation du procédé, polarités et E/S, temporisations internes, contrats et matrice complète de reprise.
+Critères candidats CR-003 à confirmer au gel J1. Aucun essai exécuté. Reste à détailler : alimentation de l'insert, représentation du procédé, [polarités et E/S candidates](io-list.md), temporisations internes, contrats et matrice complète de reprise.

@@ -37,7 +37,7 @@ Référence : [AFGX-CDCF-002 v2.1](requirements-v2.1.pdf), §18 et annexe B. Mat
 | O | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 | **Total** | 140 | 128 | 2 | 0 | 0 | 0 | 10 |
 
-Chiffres calculés à partir des statuts de la matrice. Le contrôle initial est conservé en fin de document.
+Photographie historique au jalon J0. État courant Mission 2 : 127 À FAIRE, 3 EN COURS, 10 NA, aucun PASS. AFG-003 est EN COURS après rédaction du dictionnaire candidat ; aucun TC-02 exécuté. Le contrôle initial est conservé en fin de document.
 
 ## Changements
 
@@ -117,7 +117,7 @@ Le PDF v2.1 reste la référence historique ; aucun verdict modifié.
 
 ## Matrice AFG
 
-Hors décision d'applicabilité NA (référence de décision, non preuve d'essai), les champs preuve obtenue et version/date d'essai restent vides (\- = non disponible) sans preuve. Les résultats locaux TC-01 ne valident ni le procédé ni les communications externes. AFG-001 et AFG-079 restent EN COURS : audit partiel, licences et isolation à compléter. Date du relevé local : 10-11 décembre 2026. Le document d'audit est versionné ; la configuration de réception n'est pas encore figée.
+Hors décision d'applicabilité NA (référence de décision, non preuve d'essai), les champs preuve obtenue et version/date d'essai restent vides (\- = non disponible) sans preuve. Les résultats locaux TC-01 ne valident ni le procédé ni les communications externes. AFG-001 et AFG-079 restent EN COURS : audit partiel, licences et isolation à compléter. AFG-003 est EN COURS : dictionnaire candidat disponible, correspondance à tester. Date du relevé local : 10-11 décembre 2026. Le document d'audit est versionné ; la configuration de réception n'est pas encore figée.
 
 **Accès aux familles :**
 
@@ -136,7 +136,7 @@ Hors décision d'applicabilité NA (référence de décision, non preuve d'essai
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | AFG-001 | M | Configuration | I | TC-01 | Manifeste CPU, firmware, outils et licences vérifiés | [Audit local](tooling-audit.md#1-configuration-du-poste) ; licences à compléter | Banc Mission 0 / 10-11 déc. 2026 | EN COURS |
 | AFG-002 | M | Topologie | I/T | TC-20 | Plan de cinq stations, quatre tampons unitaires et huit frontières ; inventaire concordant | - | - | À FAIRE |
-| AFG-003 | M | E/S | I/T | TC-02 | Dictionnaire avec polarités, adresses, propriétaires ; correspondance testée | - | - | À FAIRE |
+| AFG-003 | M | E/S | I/T | TC-02 | Dictionnaire avec polarités, adresses, propriétaires ; correspondance testée | [Dictionnaire candidat](io-list.md) ; mappage et TC-02 à vérifier | Mission 2 / 16 déc. 2026 (document) | EN COURS |
 | AFG-004 | M | Acquisition | T | TC-03 | Chronogrammes de rebonds, impulsions et filtrage déclaré | - | - | À FAIRE |
 | AFG-005 | M | Sorties | T | TC-04 | Trace des demandes antagonistes et des sorties appliquées sans opposition | - | - | À FAIRE |
 | AFG-006 | M | Tracker et tampons | T | TC-20 | Saturation à neuf pièces sans dépassement dans C0 | - | - | À FAIRE |
