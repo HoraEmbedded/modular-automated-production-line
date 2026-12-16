@@ -2,7 +2,7 @@
 
 [Accueil du projet](../README.md) · [Documentation](../README.md#documentation) · [Conception préliminaire](design.md)
 
-**État :** plan logique candidat, Mission 2. Validation documentaire en cours ; configuration et mappage effectif à confirmer à J1.
+**État :** plan logique candidat, Mission 2. Revue documentaire validée en séance 2.3 ; configuration et mappage effectif à confirmer à J1.
 
 Référence : [CDC v2.1](requirements-v2.1.pdf) §5, CR-003/004 ; [référentiel technique](design-parameters.md). CPU retenue : 1511-1 PN, firmware V3.0. Les 26 DI / 20 DQ de C0 deviennent 30 DI / 24 DQ sous hypothèse de quatre présences et quatre commandes de transfert supplémentaires indépendantes.
 

@@ -75,6 +75,12 @@ Licences Siemens disponibles selon le relevé local. Capacité PowerTags et dur�
 
 Le plan d'adressage N0 est conservé pour la suite. Aucun réglage réseau Windows modifié. La configuration TCP/IP et l'isolement du banc seront vérifiés lors des essais de communication, avec un nouveau contrôle des plages Docker si nécessaire.
 
+### Qualification N0 (Mission 2)
+
+Préparation en cours : relever les interfaces IPv4 et routes Windows, vérifier les plages Docker/WSL2 actives ou configurées, sauvegarder localement la configuration de l'adaptateur Siemens. Utiliser TCP/IP local (`<Local>`), sans pont vers Wi-Fi/Ethernet physique, sans passerelle par défaut sur l'adaptateur de simulation, ni désactivation des protections. Adresse hôte candidate 172.22.10.50/24, CPU 172.22.10.10/24. Le réseau de données N0 n'est pas encore configuré. Le manuel PLCSIM Advanced V5.0 §5.1 distingue Softbus et TCP/IP local ; aucun autre adaptateur physique ne doit recouvrir le sous-réseau de simulation.
+
+État : relevé courant et vérification d'isolement à réaliser. Windows 11 build 26300 : support officiel de la combinaison exacte V5.0 Update 2 non établi. Les essais locaux antérieurs ne suffisent pas à le démontrer.
+
 ## 4. Premier essai de l'automate
 
 Configuration du test : SIMATIC S7-1500, CPU 1511-1 PN (6ES7511-1AL03-0AB0), firmware V3.0.
@@ -145,6 +151,21 @@ Séquence confirmée sur le banc local sans forçage ; état actif observé dans
 | OPC UA | Exploration et lecture d'une variable | À réaliser |
 | MQTT | Publication et réception d'un message | À réaliser |
 | PROFINET IO | Échange cyclique d'E/S physiques | Non activé : aucun accès laboratoire |
+
+### Matrice de qualification J1 (§17.5)
+
+Base commune des essais CPU : 1511-1 PN 6ES7511-1AL03-0AB0, FW V3.0, TIA V18, PLCSIM Advanced V5.0 Update 2. Les endpoints et licences restent à confirmer lors de l'exécution.
+
+| Service | Parcours candidat / essai minimal | État |
+| --- | --- | --- |
+| TCP/IP local | Adaptateur Siemens, accessibilité puis échange réel ; non-régression ciblée TIA/WinCC/Factory I/O | À réaliser |
+| Modbus TCP | MB_CLIENT vers serveur de test local ; lecture registre connu et traitement d'erreur | À réaliser |
+| OPC UA | Serveur CPU si disponible, client local ; navigation et lecture d'une valeur variable, certificat/licence | À réaliser |
+| MQTT | Broker local et client pub/sub ; protections et parcours Edge à qualifier ensuite | À réaliser |
+| WinCC | Capacité PowerTags et durée de licence | À relever |
+| Factory I/O | Couverture fonctionnelle CableTrack et indépendance des mesures | À évaluer |
+
+Compléter au fil des essais : versions des clients/bibliothèques, interface, endpoint, licence, protections effectivement utilisées, résultat, preuve et portée. Aucun PASS de réception sur les essais de qualification isolés. Décision ADR-005 après vérification des parcours réalisables.
 
 ## 6. Conclusion TC-01
 
