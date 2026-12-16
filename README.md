@@ -60,6 +60,7 @@ Développement suivant un [cycle en V incrémental](docs/architecture-decisions.
 | [Plan de réalisation](docs/planning.md) | Lots, jalons et suivi des charges |
 | [Référentiel technique](docs/design-parameters.md) | Paramètres de conception, caractéristiques, calculs et justification des choix |
 | [Registre des risques](docs/risks.md) | Cotation, mesures de maîtrise et vérifications prévues |
+| [Journal d'apprentissage](docs/learning-log.md) | Notions étudiées et réalisations vérifiées |
 
 Les livrables sont ajoutés progressivement dans `plc/`, `hmi/`, `simulation/`, `communications/` et `tests/`, selon leur réalisation. Les projets TIA de travail restent hors dépôt.
 
