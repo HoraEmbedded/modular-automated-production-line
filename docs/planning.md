@@ -100,3 +100,23 @@ Actions de passage à J1 (responsable : Horacia) : qualifier les moyens et parco
 | Réserve globale maintenue | 150 h |
 
 Le budget de référence reste 600 h + 150 h de réserve. La prévision de 591 h résulte de 11 h réalisées et 580 h initialement estimées pour les lots suivants ; elle ne préjuge pas des impacts de CR-003/004. La marge de 9 h reste disponible. Réexaminer les estimations au gel J1 ; pas de compression arbitraire des lots ni de modification du budget de référence.
+
+
+## Mission 2 : conception préliminaire (préparation J1)
+
+[Suivi de mission #13](https://github.com/HoraEmbedded/modular-automated-production-line/issues/13). Programme proposé le 16 décembre 2026, avant exécution. Cible : CR-003/004, hypothèse de deux positions série FIFO par tampon, 13 positions et 12 frontières à confirmer à J1.
+
+| Étape | Travail et résultat attendu | O (h) | M (h) | P (h) | PERT (h) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 2.1 | GRAFCET, règles et temporisations | 2 | 3 | 4 | 3 |
+| 2.2 | S1, S2, transfert générique, topologie et tests préparés | 3 | 4 | 6 | 4,2 |
+| 2.3 | Dictionnaire E/S, polarités et dimensionnement | 2 | 3 | 5 | 3,2 |
+| 2.4 | Qualification des moyens et services, N0 et preuves | 4 | 6 | 12 | 6,7 |
+| 2.5 | Décision de parcours, revue et suivi | 1 | 2 | 3 | 2 |
+| **Total** | | **12** | **18** | **30** | **19** |
+
+Total calculé avant arrondis. WP1 : 11,5 h sur 45 h ; COM-A : 7,5 h sur 12 h, incluses dans les 140 h WP-COM. Répartition de 2.5 : 1/1/2 h WP1, 0/1/1 h COM-A. Pas de double comptage ni de changement de l'enveloppe 600 + 150 h. À 20 h/semaine, environ une semaine de charge, sans échéance imposée.
+
+Livrables : design.md (S1/S2 et transfert, gardes et tests), io-list.md (bilan et mappage), audit d'outillage §3/5 complété, ADR-005 dans architecture-decisions.md, traçabilité CR et risques actualisés. Bilan initial à vérifier : 26+4=30 entrées, 20+4=24 sorties pour 4 positions et 4 mouvements supplémentaires indépendants ; réserve et modules à confirmer après choix du modèle. Les 16 voies DI/DQ de TC-01 étaient temporaires. N0, licences, flux, parcours de secours et compatibilité à qualifier avant décision. Les exigences et tests C0 restent traçables ; critères modifiés explicites à J1.
+
+Validation : revues des documents et essais minimaux documentés avec résultats réels, choix de parcours justifié ou blocage explicite, charge réelle et risques réévalués, validation des cinq étapes. Aucun PASS de réception sur la seule préparation. Mission 3 complète WP1 et COM-A si nécessaire, les contrats, données, architecture, critères CR-003/004 et la revue J1. WP1 reste ouvert après la Mission 2.
