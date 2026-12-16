@@ -93,6 +93,22 @@ Chiffres calculés à partir des statuts de la matrice. Le contrôle initial est
 
 Capacité de deux pièces par tampon retenue pour le cadrage ; hypothèse de conception à confirmer à J1 : deux positions unitaires successives par tampon, FIFO, réservation et confirmation par position. 5 + 4 × 2 = 13 pièces ; 8 interfaces entre modules, 12 frontières entre positions pour cette topologie. Aucun nouveau débit garanti. Les lignes AFG-002 et AFG-006 ci-dessous restent la transcription de la v2.1 ; pour le projet modifié, les critères candidats sont cinq stations, quatre tampons de deux places, 13 positions et 12 frontières dans la topologie série ; TC-15 couvre les 12 frontières et TC-20 la saturation à 13, le refus d'admission supplémentaire et le retour de capacité. À confirmer à J1 et reporter dans la matrice de réalisation avant les essais.
 
+### Impacts techniques de CR-003 à instruire à J1
+
+| Élément | Référence C0 | Cible candidate |
+| --- | --- | --- |
+| AFG-002/006 | 9 positions, 8 frontières | 13 positions, 12 frontières |
+| TC-15 | 8 frontières | F01 à F12 |
+| TC-20, SC-05 | Saturation à 9 | Saturation à 13, refus du 14e puis retour de capacité |
+| SC-09 | 9 positions occupées | 13 positions occupées |
+| FB_Transfer | 8 instances | 12 instances |
+| INV-02/03/08 | Par emplacement | Par position unitaire |
+| E/S | 26 DI / 20 DQ | 30 DI / 24 DQ à vérifier |
+| HMI | 9 emplacements | 13 positions |
+| R-01 à R-04 | Topologie C0 | Réévaluation au gel |
+
+Voir [conception préliminaire](design.md). Aucun verdict ni libellé normatif modifié.
+
 ### Application de CR-004
 
 Cible de produit retenue, module de fixation de câbles pour armoires et installations industrielles. Corps commun avec logement pour insert ; variante A sans insert, variante B avec porte-repère amovible préassemblé. S1 attribue la référence logique, S2 emboîte l'insert pour B, S3 contrôle indépendamment la présence selon recette, S4 conditionne, S5 trie A/B/rejet. L'impression des repères, le câblage de l'armoire et l'identification électrique des câbles sont hors procédé. Références commerciales existantes : [Phoenix Contact, repérage de conducteurs et câbles](https://www.phoenixcontact.com/en-fr/products/marking-material/conductor-and-cable-marking). Intérêt d'usage identifié ; originalité commerciale et réduction des temps de maintenance non démontrées. Dimensions, matériau, fixation, contrôle de bonne assise et abstraction Factory I/O à définir à J1. 
