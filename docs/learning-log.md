@@ -6,6 +6,7 @@
 
 - [Mission 1 : cadrage et exigences](#mission-1--cadrage-et-exigences)
 - [Réalisations vérifiées et suite](#réalisations-vérifiées-et-suite)
+- [Mission 2 : conception préliminaire](#mission-2--conception-préliminaire)
 
 ## Mission 1 : cadrage et exigences
 
@@ -35,3 +36,14 @@ Notions étudiées et éléments vérifiés. Les exercices de conception ne cons
 GRAFCET, interfaces, tracker, transferts et essais de défaut ; qualification des services externes et du modèle à J1.
 
 Le suivi pédagogique et les corrections détaillées sont conservés dans le carnet de cours. Les résultats d'exécution seront documentés au fur et à mesure des essais.
+
+## Mission 2 : conception préliminaire
+
+| Notion | Synthèse | État |
+| --- | --- | --- |
+| GRAFCET | Étapes, réceptivités, cinq règles d'évolution, alternatives et parallélisme. | Étudié |
+| Actions et temporisations | Commande continue, événement identifié, confirmation par capteur, surveillance des délais et filtrage. | Étudié |
+| Priorités et reprise | Arbitrage explicite des événements, conservation du contexte et réconciliation avant reprise. | Étudié |
+| Actionneur linéaire | Extension et rétraction du vérin S2 ; distinction entre demandes et retours de position. | Étudié |
+
+Séance 2.1 validée le 16 décembre 2026. Conception détaillée et essais à venir.
