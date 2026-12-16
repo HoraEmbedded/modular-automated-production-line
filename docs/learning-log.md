@@ -14,7 +14,7 @@ Notions étudiées et éléments vérifiés. Les exercices de conception ne cons
 | Réconciliation | Après une coupure, rapprocher les présences et l'inventaire mémorisé ; bloquer les mouvements si l'identité n'est pas établie. | Étudié |
 | Traçabilité | Relier chaque exigence à un composant, un essai, une preuve versionnée et un verdict. La couverture documentaire n'est pas la conformité. | Matrice établie |
 | Risques | Criticité qualitative P × G ; mesures associées aux essais, risque résiduel réévalué après preuve. | Registre établi |
-| PERT | (6 + 4 × 10 + 14)/6 = 10 h pour la Mission 1, incluses dans WP0 ; charge réelle à renseigner. | Calcul vérifié |
+| PERT | (6 + 4 × 10 + 14)/6 = 10 h pour la Mission 1, incluses dans WP0 ; charge réelle déclarée de 6 h, écart −4 h (−40 %). | Calcul vérifié |
 
 ## Réalisations vérifiées et suite
 
