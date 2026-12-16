@@ -27,7 +27,7 @@ Les ADR-001 et ADR-002 restent dans leurs fichiers historiques.
 
 ## ADR-004 : Périmètre de réalisation et banc d'essai (J0)
 
-**Date :** 2026-12-15 | **Statut :** Proposition de cadrage à valider | **Réexamen :** J1 | **Responsable :** HoraEmbedded
+**Date :** 2026-12-15 | **Statut :** Accepté le 2026-12-16 | **Réexamen :** J1 | **Responsable :** HoraEmbedded
 
 **Choix.** Cible H0-E, H0 intermédiaire ; H1 (poste physique S2 de préférence) et H1-PN conditionnels aux moyens et à J7. Au 16 décembre 2026, aucun accès à un laboratoire d'automatisme n'est disponible. H1 et H1-PN ne sont pas activés dans le périmètre actuel ; réexaminer uniquement si des moyens réels deviennent accessibles et après revue J7. Pas de réalisation physique engagée. Environnement virtuel ADR-001 maintenu.
 
