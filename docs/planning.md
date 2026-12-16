@@ -61,7 +61,7 @@ La compatibilité des services et le parcours réseau sont étudiés dès J0/J1 
 
 ## Suivi
 
-Au terme de la Mission 0 bis (11 décembre 2026), environ 5 h ont été consommées sur les 20 h de WP0 (25 %). Le budget disponible est de 15 h ; l'estimation PERT de la Mission 1 est de 10 h, comprise dans WP0. Le reste à faire est réévalué à J0, sans assimiler les heures consommées au travail acquis.
+Au terme de la Mission 0 bis (11 décembre 2026), environ 5 h ont été consommées sur les 20 h de WP0 (25 %). Le budget disponible est de 15 h ; l'estimation PERT de la Mission 1 est de 10 h, comprise dans WP0. À J0, la Mission 1 a consommé 6 h (estimation communiquée). Le reste à faire est réévalué ci-dessous, sans assimiler les heures consommées au travail acquis.
 
 - Avant réalisation : besoin, E/S, conditions de fonctionnement, défauts et critères d'essai définis.
 - À la fin : code versionné, essais exécutés, preuves référencées et anomalies traitées.
@@ -71,7 +71,7 @@ Au terme de la Mission 0 bis (11 décembre 2026), environ 5 h ont été consomm�
 
 Écart de charge = heures réelles − heures prévues ; estimation PERT = (O + 4M + P)/6. Les estimations sont révisées selon les résultats et la disponibilité réelle.
 
-## Auto-revue J0 (en préparation, 16 décembre 2026)
+## Auto-revue J0 (16 décembre 2026)
 
 Auto-revue de projet individuel, sans relecteur indépendant. Source : CDC v2.1 §23.2 et §27.2.
 
@@ -83,7 +83,20 @@ Auto-revue de projet individuel, sans relecteur indépendant. Source : CDC v2.1 
 | Moyens | Essais locaux Mission 0 vérifiés ; licences, capacité WinCC, N0 et services externes à qualifier J1 |
 | Changements | CR-003 capacité 2 retenue ; hypothèse série 13 positions / 12 frontières ; CR-004 produit retenu. Gel de la topologie, interfaces et critères modifiés à J1 |
 | Risques | 27 entrées : 12 élevés, 13 moyens, 2 non activés. Actions et tests prévus ; pas de risque actif déclaré maîtrisé |
-| Charge réelle | WP0 : 5 h avant Mission 1 ; Mission 1 prévue 10 h, réel à renseigner ; dérive et reste à calculer |
-| Verdict | En attente du bilan de charge et de la validation finale ; ne vaut pas GO ni réception |
+| Charge réelle | Mission 1 : 6 h sur 10 h prévues, écart −4 h (−40 %) ; WP0 : 11 h sur 20 h, écart −9 h (−45 %) |
+| Verdict | GO pour engager J1 : périmètre, moyens, exigences, risques et décisions de cadrage explicites. Gel détaillé et qualification des moyens à J1 ; aucune réception déclarée. |
 
 Actions de passage à J1 (responsable : Horacia) : qualifier les moyens et parcours COM, contrôler N0 et licences, confirmer le modèle de procédé et la topologie, réviser les critères de la matrice selon CR-003/004 et réestimer WP1/WP2/WP5/WP8 et WP-COM selon les résultats. Les travaux dépendant d'un moyen non qualifié restent en attente de preuve ou de solution. Voir [registre des risques](risks.md).
+
+### Bilan de charge à J0
+
+| Indicateur | Valeur |
+| --- | ---: |
+| WP0 prévu / réalisé | 20 h / 11 h |
+| Marge non consommée WP0 | 9 h |
+| Budget principal restant | 589 h |
+| Charge prévisionnelle des lots suivants (inchangée provisoirement) | 580 h |
+| Prévision totale à terminaison hors réserve | 591 h |
+| Réserve globale maintenue | 150 h |
+
+Le budget de référence reste 600 h + 150 h de réserve. La prévision de 591 h résulte de 11 h réalisées et 580 h initialement estimées pour les lots suivants ; elle ne préjuge pas des impacts de CR-003/004. La marge de 9 h reste disponible. Réexaminer les estimations au gel J1 ; pas de compression arbitraire des lots ni de modification du budget de référence.
