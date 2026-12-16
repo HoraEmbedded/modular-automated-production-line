@@ -36,6 +36,7 @@ flowchart LR
 - [x] Préparation du dépôt et de l'environnement de développement
 - [x] Organisation documentaire et sélection du cahier des charges
 - [x] Audit de l'outillage et choix de l'automate
+- [x] Cadrage des exigences et des risques (J0)
 - [ ] Analyse fonctionnelle, architecture et GRAFCET
 - [ ] Programmation des stations et suivi des produits
 - [ ] Supervision et communication industrielle
@@ -68,6 +69,6 @@ Les livrables sont ajoutés progressivement dans `plc/`, `hmi/`, `simulation/`, 
 
 Design and automation of a five-station assembly line for industrial cable management modules, with an optional removable identification insert. The project focuses on product tracking, confirmed transfers, fault recovery, WinCC supervision and industrial communication using Siemens TIA Portal V18.
 
-Local PLC, HMI and emulator integration validated. Selected virtual platform: S7-1500 with PLCSIM Advanced. Current work: project planning and requirements definition.
+Local PLC, HMI and emulator integration validated. Selected virtual platform: S7-1500 with PLCSIM Advanced. Requirements and risk review completed (J0). Next: preliminary design (J1).
 
 [HoraEmbedded](https://github.com/HoraEmbedded) · [Licence MIT](LICENSE)
