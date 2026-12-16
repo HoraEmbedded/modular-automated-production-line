@@ -110,7 +110,7 @@ Séquence confirmée sur le banc local sans forçage ; état actif observé dans
 | Modbus TCP | Lecture d'un registre | À réaliser |
 | OPC UA | Exploration et lecture d'une variable | À réaliser |
 | MQTT | Publication et réception d'un message | À réaliser |
-| PROFINET IO | Échange cyclique d'E/S physiques | Selon le matériel disponible |
+| PROFINET IO | Échange cyclique d'E/S physiques | Non activé : aucun accès laboratoire |
 
 ## 6. Conclusion TC-01
 
@@ -119,3 +119,14 @@ Compilation, chargement, démarrage et échanges élémentaires avec WinCC et Fa
 Limites à traiter lors de l'intégration : capacité PowerTags, compatibilité Windows officiellement prise en charge, configuration TCP/IP et isolement N0, puis essais des protocoles industriels prévus. Le rôle Hyper-V complet n'a pas été confirmé ; aucun conflit de simulation observé. Le choix de famille CPU est formalisé dans [ADR-001](adr-001-plc-selection.md).
 
 Revue de fin de Mission 0 bis : R-09 (incompatibilité des outils) est partiellement réduit par TC-01. R-21 (compatibilité des moyens de simulation avec les protocoles industriels) reste ouvert ; les échanges locaux ne démontrent pas l'exécution de ces protocoles. Vérification du parcours à J1 (AFG-103), puis essais COM applicables.
+
+## 7. Décisions de cadrage J0
+
+Décisions validées le 16 décembre 2026 : voir [ADR-004](architecture-decisions.md).
+
+| Décision | Condition de réexamen |
+| --- | --- |
+| H0-E cible ; S7-1500/PLCSIM Advanced, TIA et WinCC maintenus | J1 : qualification par service, licences, ressources et compatibilité |
+| Factory I/O privilégié selon la couverture ; modèle indépendant testable en complément si nécessaire | J1 : représentation du produit, retards et défauts |
+| Aucun accès laboratoire ; H1/H1-PN non activés | Accès à des moyens réels et revue J7 avant activation |
+| Réseau N0 prévu, Softbus validé localement | J1 : TCP/IP, isolement, chevauchements Docker/WSL2 et parcours natif/passerelle |
