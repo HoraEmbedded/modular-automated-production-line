@@ -1,5 +1,19 @@
 # Référentiel technique
 
+[Accueil du projet](../README.md) · [Documentation](../README.md#documentation)
+
+**Dans ce document**
+
+- [1. Architecture du procédé](#1-architecture-du-procédé)
+- [2. Environnement de développement](#2-environnement-de-développement)
+- [3. Automate du banc de test](#3-automate-du-banc-de-test)
+- [4. Adressage réseau](#4-adressage-réseau)
+- [5. Intégrité des documents](#5-intégrité-des-documents)
+- [6. Protection de la CPU](#6-protection-de-la-cpu)
+- [7. Préparation du banc virtuel](#7-préparation-du-banc-virtuel)
+- [8. Essai de liaison HMI](#8-essai-de-liaison-hmi)
+- [9. Essai d'entrées-sorties simulées](#9-essai-dentrées-sorties-simulées)
+
 Paramètres de conception, caractéristiques utiles et calculs de dimensionnement. Les valeurs proposées sont révisées à partir des essais.
 
 Référence : [cahier des charges v2.1](requirements-v2.1.pdf). Les versions installées et les résultats de vérification sont regroupés dans l'[audit d'outillage](tooling-audit.md).
@@ -56,7 +70,7 @@ Le firmware V3.0 correspond à la configuration disponible dans TIA V18 et à la
 
 **Conversion :** 25 ns = 25 × 10⁻⁹ s = 0,025 µs. Cette valeur est celle affichée dans le catalogue installé ; les fiches Siemens plus récentes indiquent 6 ns pour la même référence. Les performances du simulateur ne sont pas déduites de cette valeur constructeur.
 
-Sources : [fiche technique Siemens de la CPU](https://sieportal.siemens.com/en-ww/products-services/10204209), [manuel S7-PLCSIM Advanced V5.0](https://cache.industry.siemens.com/dl/files/110/109813110/att_1119149/v1/s7-plcsim_advanced_function_manual_en-US_en-US.pdf).
+**Sources :** [fiche technique Siemens de la CPU](https://sieportal.siemens.com/en-ww/products-services/10204209), [manuel S7-PLCSIM Advanced V5.0](https://cache.industry.siemens.com/dl/files/110/109813110/att_1119149/v1/s7-plcsim_advanced_function_manual_en-US_en-US.pdf).
 
 ## 4. Adressage réseau
 
@@ -88,7 +102,11 @@ Nombre d'adresses hôtes = 2^(32 - p) - 2
 Pour p = 24 : 2^8 - 2 = 254
 ```
 
-32 : nombre de bits d'une adresse IPv4 ; p : nombre de bits du préfixe réseau ; 2 : adresses réseau et diffusion réservées. Un /28 offrirait 14 adresses hôtes ; il serait plus compact, mais le /24 du plan N0 facilite les extensions et reste cohérent avec les deux domaines prévus.
+- `32` : nombre de bits d'une adresse IPv4.
+- `p` : nombre de bits du préfixe réseau.
+- `2` : adresses réseau et diffusion réservées.
+
+Un /28 offrirait 14 adresses hôtes ; il serait plus compact, mais le /24 du plan N0 facilite les extensions et reste cohérent avec les deux domaines prévus.
 
 La séparation logique contrôle/données permet de maîtriser les accès au procédé et les flux de télémétrie. Elle sera vérifiée lors de la configuration du banc.
 
@@ -111,7 +129,7 @@ Un mot de passe dédié au niveau HMI access est configuré dans le projet et as
 
 Premier chargement sécurisé, mise en ligne et échange bidirectionnel WinCC validés.
 
-Sources : [niveaux d'accès S7-1500](https://docs.tia.siemens.cloud/r/en-us/v20/functional-description-of-s7-1500-cpus-s7-1500/setting-the-operating-behavior-s7-1500/protection-security-s7-1500/settings-for-access-levels-s7-1500/what-you-should-know-about-the-access-levels-s7-1500).
+**Sources :** [niveaux d'accès S7-1500](https://docs.tia.siemens.cloud/r/en-us/v20/functional-description-of-s7-1500-cpus-s7-1500/setting-the-operating-behavior-s7-1500/protection-security-s7-1500/settings-for-access-levels-s7-1500/what-you-should-know-about-the-access-levels-s7-1500).
 
 ## 7. Préparation du banc virtuel
 
@@ -150,6 +168,15 @@ Résultats dans l'[audit d'outillage](tooling-audit.md).
 | TestActuator | Bool, %Q0.0 | Première voie, voyant |
 | Règle de test | Q = I | Contact normalement ouvert et bobine standard ; pas de mémorisation |
 
-Pour une voie k (0 à 15), de départ A en octets : octet = A + floor(k/8), bit = k mod 8. Pour k = 0 et A = 0, adresse 0.0. Les zones I et Q sont indépendantes. Les caractéristiques 24 VDC et 0,5 A sont nominales pour les modules physiques, non mesurées en simulation. Ces modules sont des éléments du banc temporaire, pas un choix de dimensionnement définitif.
+### Calcul de l'adresse d'une voie
+
+Pour une voie `k` (0 à 15), de départ `A` en octets :
+
+```text
+octet = A + floor(k/8)
+bit = k mod 8
+```
+
+Pour `k = 0` et `A = 0`, adresse `0.0`. Les zones I et Q sont indépendantes. Les caractéristiques 24 VDC et 0,5 A sont nominales pour les modules physiques, non mesurées en simulation. Ces modules sont des éléments du banc temporaire, pas un choix de dimensionnement définitif.
 
 Pilote Factory I/O : Siemens S7-PLCSIM, modèle S7-1500 (Advanced), instance ProductionLineTest. [Documentation du pilote](https://docs.factoryio.com/manual/drivers/s7-plcsim/). Résultat de la séquence 0 → 1 → 0 dans l'[audit](tooling-audit.md).

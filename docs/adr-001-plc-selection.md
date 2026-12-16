@@ -1,7 +1,18 @@
 # ADR-001 : Choix de la famille d'automate
 
-**Statut :** accepté  
-**Date :** 11 décembre 2026
+[Accueil du projet](../README.md) · [Documentation](../README.md#documentation)
+
+**Dans ce document**
+
+- [Contexte](#contexte)
+- [Alternatives](#alternatives)
+- [Décision](#décision)
+- [Conséquences](#conséquences)
+- [Références](#références)
+
+| Statut | Date |
+| --- | --- |
+| Accepté | 11 décembre 2026 |
 
 ## Contexte
 
@@ -18,11 +29,11 @@ Le [cahier des charges v2.1](requirements-v2.1.pdf) privilégie le S7-1200 selon
 | Serveur OPC UA simulé | Non pris en charge | Pris en charge via TCP/IP |
 | Modbus TCP côté API simulé | Parcours externe nécessaire | Instructions MB_CLIENT / MB_SERVER documentées ; essais à réaliser |
 
-Références comparées : 6ES7214-1AG40-0XB0 (FW V4.6) et 6ES7511-1AL03-0AB0 (FW V3.0). Un S7-1200 physique compatible constitue une autre option, conditionnée par le matériel et les licences. Le parcours S7-1200 avec passerelle externe alimentée par la ligne reste possible selon §17.5.
+**Références comparées :** `6ES7214-1AG40-0XB0` (FW V4.6) et `6ES7511-1AL03-0AB0` (FW V3.0). Un S7-1200 physique compatible constitue une autre option, conditionnée par le matériel et les licences. Le parcours S7-1200 avec passerelle externe alimentée par la ligne reste possible selon §17.5.
 
 ## Décision
 
-Retenir le SIMATIC S7-1500 CPU 1511-1 PN (6ES7511-1AL03-0AB0), firmware V3.0, TIA Portal V18, S7-PLCSIM Advanced V5.0 Update 2 et WinCC Professional V18 pour le parcours virtuel de référence.
+Retenir le **SIMATIC S7-1500 CPU 1511-1 PN** (6ES7511-1AL03-0AB0), firmware V3.0, TIA Portal V18, S7-PLCSIM Advanced V5.0 Update 2 et WinCC Professional V18 pour le parcours virtuel de référence.
 
 Les échanges locaux avec WinCC (lecture et écriture) et Factory I/O (0 → 1 → 0 sans forçage) sont validés dans l'[audit d'outillage](tooling-audit.md). Les fonctions réseau d'Advanced permettent de viser OPC UA et Modbus côté automate simulé, avec MQTT côté Edge. Ce parcours limite les adaptations du banc et conserve la commande du procédé dans l'API.
 

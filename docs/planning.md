@@ -1,5 +1,16 @@
 # Plan de réalisation
 
+[Accueil du projet](../README.md) · [Documentation](../README.md#documentation)
+
+**Dans ce document**
+
+- [Charge prévisionnelle](#charge-prévisionnelle)
+- [Ordonnancement](#ordonnancement)
+- [Jalons](#jalons)
+- [Suivi](#suivi)
+- [Auto-revue J0 (16 décembre 2026)](#auto-revue-j0-16-décembre-2026)
+- [Mission 2 : conception préliminaire (préparation J1)](#mission-2--conception-préliminaire-préparation-j1)
+
 Référence : AFGX-CDCF-002 v2.1, §23–24. Cible H0-E. Méthode : [ADR-003](architecture-decisions.md).
 
 ## Charge prévisionnelle
@@ -19,7 +30,18 @@ Référence : AFGX-CDCF-002 v2.1, §23–24. Cible H0-E. Méthode : [ADR-003](ar
 | WP9 | Réception, documentation et livraison | 75 | J6, J9 |
 | **Total** | | **600** | |
 
-Socle H0 : 460 h ; communication : 140 h. Réserve de 25 % : 150 h. Enveloppe totale : 750 h. Capacité indicative : 20 h/semaine, soit 30 semaines de charge et 37,5 semaines avec réserve, avant déduction des travaux réalisés. H1 et H1-PN restent conditionnels.
+### Enveloppe et capacité
+
+| Indicateur | Valeur |
+| --- | ---: |
+| Socle H0 | 460 h |
+| Communication | 140 h |
+| Réserve (25 %) | 150 h |
+| **Enveloppe totale** | **750 h** |
+| Capacité indicative | 20 h/semaine |
+| Charge avant déduction des travaux réalisés | 30 semaines (37,5 avec réserve) |
+
+H1 et H1-PN restent conditionnels.
 
 ## Ordonnancement
 
@@ -69,7 +91,14 @@ Au terme de la Mission 0 bis (11 décembre 2026), environ 5 h ont été consomm�
 - Révision aux jalons si la dérive cumulée dépasse 15 % ; alerte si plus de 50 % de la réserve est consommée avant J4.
 - En cas de retard, réduire le périmètre O, C puis S ; conserver les essais M et E.
 
-Écart de charge = heures réelles − heures prévues ; estimation PERT = (O + 4M + P)/6. Les estimations sont révisées selon les résultats et la disponibilité réelle.
+### Calculs de suivi
+
+```text
+Écart de charge = heures réelles − heures prévues
+Estimation PERT = (O + 4M + P)/6
+```
+
+Les estimations sont révisées selon les résultats et la disponibilité réelle.
 
 ## Auto-revue J0 (16 décembre 2026)
 
@@ -86,7 +115,16 @@ Auto-revue de projet individuel, sans relecteur indépendant. Source : CDC v2.1 
 | Charge réelle | Mission 1 : 6 h sur 10 h prévues, écart −4 h (−40 %) ; WP0 : 11 h sur 20 h, écart −9 h (−45 %) |
 | Verdict | GO pour engager J1 : périmètre, moyens, exigences, risques et décisions de cadrage explicites. Gel détaillé et qualification des moyens à J1 ; aucune réception déclarée. |
 
-Actions de passage à J1 (responsable : Horacia) : qualifier les moyens et parcours COM, contrôler N0 et licences, confirmer le modèle de procédé et la topologie, réviser les critères de la matrice selon CR-003/004 et réestimer WP1/WP2/WP5/WP8 et WP-COM selon les résultats. Les travaux dépendant d'un moyen non qualifié restent en attente de preuve ou de solution. Voir [registre des risques](risks.md).
+### Actions de passage à J1
+
+**Responsable :** Horacia.
+
+- Qualifier les moyens et parcours COM ; contrôler N0 et licences.
+- Confirmer le modèle de procédé et la topologie.
+- Réviser les critères de la matrice selon CR-003/004.
+- Réestimer WP1/WP2/WP5/WP8 et WP-COM selon les résultats.
+
+ Les travaux dépendant d'un moyen non qualifié restent en attente de preuve ou de solution. Voir [registre des risques](risks.md).
 
 ### Bilan de charge à J0
 
@@ -106,6 +144,8 @@ Le budget de référence reste 600 h + 150 h de réserve. La prévision de 591 h
 
 [Suivi de mission #13](https://github.com/HoraEmbedded/modular-automated-production-line/issues/13). Programme proposé le 16 décembre 2026, avant exécution. Cible : CR-003/004, hypothèse de deux positions série FIFO par tampon, 13 positions et 12 frontières à confirmer à J1.
 
+### Estimation par étape
+
 | Étape | Travail et résultat attendu | O (h) | M (h) | P (h) | PERT (h) |
 | --- | --- | ---: | ---: | ---: | ---: |
 | 2.1 | GRAFCET, règles et temporisations | 2 | 3 | 4 | 3 |
@@ -115,8 +155,40 @@ Le budget de référence reste 600 h + 150 h de réserve. La prévision de 591 h
 | 2.5 | Décision de parcours, revue et suivi | 1 | 2 | 3 | 2 |
 | **Total** | | **12** | **18** | **30** | **19** |
 
-Total calculé avant arrondis. WP1 : 11,5 h sur 45 h ; COM-A : 7,5 h sur 12 h, incluses dans les 140 h WP-COM. Répartition de 2.5 : 1/1/2 h WP1, 0/1/1 h COM-A. Pas de double comptage ni de changement de l'enveloppe 600 + 150 h. À 20 h/semaine, environ une semaine de charge, sans échéance imposée.
+Total calculé avant arrondis.
 
-Livrables : design.md (S1/S2 et transfert, gardes et tests), io-list.md (bilan et mappage), audit d'outillage §3/5 complété, ADR-005 dans architecture-decisions.md, traçabilité CR et risques actualisés. Bilan initial à vérifier : 26+4=30 entrées, 20+4=24 sorties pour 4 positions et 4 mouvements supplémentaires indépendants ; réserve et modules à confirmer après choix du modèle. Les 16 voies DI/DQ de TC-01 étaient temporaires. N0, licences, flux, parcours de secours et compatibilité à qualifier avant décision. Les exigences et tests C0 restent traçables ; critères modifiés explicites à J1.
+### Répartition de la charge
 
-Validation : revues des documents et essais minimaux documentés avec résultats réels, choix de parcours justifié ou blocage explicite, charge réelle et risques réévalués, validation des cinq étapes. Aucun PASS de réception sur la seule préparation. Mission 3 complète WP1 et COM-A si nécessaire, les contrats, données, architecture, critères CR-003/004 et la revue J1. WP1 reste ouvert après la Mission 2.
+| Lot | Budget initial | Part Mission 2 |
+| --- | ---: | ---: |
+| WP1 | 45 h | 11,5 h |
+| COM-A (dans WP-COM : 140 h) | 12 h | 7,5 h |
+
+Répartition de 2.5 (O/M/P) : 1/1/2 h WP1, 0/1/1 h COM-A. Pas de double comptage ni de changement de l'enveloppe 600 + 150 h. À 20 h/semaine, environ une semaine de charge, sans échéance imposée.
+
+### Livrables
+
+| Fichier | Résultat attendu |
+| --- | --- |
+| `design.md` | S1/S2 et transfert, gardes et tests |
+| `io-list.md` | Bilan et mappage |
+| [Audit d'outillage](tooling-audit.md) | §3/5 complétés |
+| [Décisions](architecture-decisions.md) | ADR-005 |
+| [Exigences](requirements.md) et [risques](risks.md) | Traçabilité CR et risques actualisés |
+
+### Hypothèses et moyens à qualifier
+
+Bilan initial à vérifier : 26+4=30 entrées, 20+4=24 sorties pour 4 positions et 4 mouvements supplémentaires indépendants ; réserve et modules à confirmer après choix du modèle. Les 16 voies DI/DQ de TC-01 étaient temporaires. N0, licences, flux, parcours de secours et compatibilité à qualifier avant décision. Les exigences et tests C0 restent traçables ; critères modifiés explicites à J1.
+
+### Critères de validation
+
+- Revues des documents et essais minimaux documentés avec résultats réels.
+- Choix de parcours justifié ou blocage explicite.
+- Charge réelle et risques réévalués.
+- Validation des cinq étapes.
+
+Aucun PASS de réception sur la seule préparation.
+
+### Suite vers J1
+
+Mission 3 complète WP1 et COM-A si nécessaire, les contrats, données, architecture, critères CR-003/004 et la revue J1. WP1 reste ouvert après la Mission 2.

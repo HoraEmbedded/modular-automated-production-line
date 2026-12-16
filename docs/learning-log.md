@@ -1,8 +1,17 @@
 # Journal d'apprentissage
 
+[Accueil du projet](../README.md) · [Documentation](../README.md#documentation)
+
+**Dans ce document**
+
+- [Mission 1 : cadrage et exigences](#mission-1--cadrage-et-exigences)
+- [Réalisations vérifiées et suite](#réalisations-vérifiées-et-suite)
+
 ## Mission 1 : cadrage et exigences
 
 Notions étudiées et éléments vérifiés. Les exercices de conception ne constituent pas des essais du programme de production.
+
+### Notions et acquis
 
 | Notion | Synthèse | État |
 | --- | --- | --- |
@@ -20,6 +29,9 @@ Notions étudiées et éléments vérifiés. Les exercices de conception ne cons
 
 - Banc local : compilation et chargement CPU, échange WinCC 42/17, séquence d'E/S Factory I/O 0 → 1 → 0 sans forçage. [Audit](tooling-audit.md).
 - [Matrice des exigences](requirements.md), [décisions](architecture-decisions.md) et [registre des risques](risks.md) établis.
-- À réaliser : GRAFCET, interfaces, tracker, transferts et essais de défaut ; qualification des services externes et du modèle à J1.
+
+### Suite
+
+GRAFCET, interfaces, tracker, transferts et essais de défaut ; qualification des services externes et du modèle à J1.
 
 Le suivi pédagogique et les corrections détaillées sont conservés dans le carnet de cours. Les résultats d'exécution seront documentés au fur et à mesure des essais.

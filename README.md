@@ -1,23 +1,36 @@
-# Ligne de production automatisée modulaire
+# AutoForge X : ligne de production automatisée modulaire
 
 Conception et automatisation d'une ligne de production à cinq stations avec suivi des pièces, reprise après défaut et communication industrielle.
 
+**État du projet :** J0 validé · Mission 2 en préparation · Cible H0-E.
+
+[Projet](#présentation-du-projet) · [Procédé](#architecture-du-procédé) · [Technologies](#environnement-technique) · [Avancement](#avancement) · [Documentation](#documentation)
+
 ## Présentation du projet
 
-La ligne assemble et conditionne des modules de fixation et de repérage de câbles industriels. La variante A est un support standard ; la variante B reçoit un porte-repère amovible. Quatre tampons intermédiaires de deux places sont la cible de cadrage (13 pièces en cours au maximum). La topologie détaillée et les moyens de contrôle seront confirmés à J1. Le produit vise à faciliter le repérage et les interventions de maintenance.
+La ligne assemble et conditionne des modules de fixation et de repérage de câbles industriels (CableTrack).
+
+| Variante | Produit |
+| --- | --- |
+| A | Support standard |
+| B | Support avec porte-repère amovible |
+
+Quatre tampons intermédiaires de deux places sont la cible de cadrage (13 pièces en cours au maximum). La topologie détaillée et les moyens de contrôle seront confirmés à J1. Le produit vise à faciliter le repérage et les interventions de maintenance.
 
 L'un des objectifs principaux est de reprendre la production après un défaut tout en conservant l'identité et l'état des pièces. Deux stratégies seront comparées : la reprise coordonnée et l'arrêt avec purge.
 
+## Architecture du procédé
+
 ```mermaid
 flowchart LR
-    S1["Identification"] --> B12["Tampon 2 places"]
-    B12 --> S2["Assemblage"]
-    S2 --> B23["Tampon 2 places"]
-    B23 --> S3["Contrôle qualité"]
-    S3 --> B34["Tampon 2 places"]
-    B34 --> S4["Conditionnement"]
-    S4 --> B45["Tampon 2 places"]
-    B45 --> S5["Tri"]
+    S1["S1 · Identification"] --> B12["B12 · 2 places"]
+    B12 --> S2["S2 · Assemblage"]
+    S2 --> B23["B23 · 2 places"]
+    B23 --> S3["S3 · Contrôle qualité"]
+    S3 --> B34["B34 · 2 places"]
+    B34 --> S4["S4 · Conditionnement"]
+    S4 --> B45["B45 · 2 places"]
+    B45 --> S5["S5 · Tri"]
 ```
 
 ## Environnement technique
@@ -37,7 +50,7 @@ flowchart LR
 - [x] Organisation documentaire et sélection du cahier des charges
 - [x] Audit de l'outillage et choix de l'automate
 - [x] Cadrage des exigences et des risques (J0)
-- [ ] Analyse fonctionnelle, architecture et GRAFCET
+- [ ] Analyse fonctionnelle, architecture et GRAFCET ([Mission 2](https://github.com/HoraEmbedded/modular-automated-production-line/issues/13))
 - [ ] Programmation des stations et suivi des produits
 - [ ] Supervision et communication industrielle
 - [ ] Intégration, essais et réception
@@ -50,16 +63,28 @@ Développement suivant un [cycle en V incrémental](docs/architecture-decisions.
 
 ## Documentation
 
+### Cadrage et conception
+
 | Document | Contenu |
 | --- | --- |
 | [Cahier des charges v2.1](docs/requirements-v2.1.pdf) | Besoin, architecture, exigences et critères de réception |
 | [Matrice des exigences et changements](docs/requirements.md) | Traçabilité initiale et décisions CR |
-| [Audit d'outillage](docs/tooling-audit.md) | Configuration du poste, versions logicielles et essais de la chaîne d'ingénierie |
+| [Référentiel technique](docs/design-parameters.md) | Paramètres de conception, caractéristiques, calculs et justification des choix |
+
+### Architecture et moyens
+
+| Document | Contenu |
+| --- | --- |
 | [ADR-001 : choix de l'automate](docs/adr-001-plc-selection.md) | Comparaison des parcours et décision d'architecture |
 | [ADR-002 : organisation du dépôt](docs/adr-002-repository-structure.md) | Structure des livrables et règles de versionnement |
 | [Registre des décisions techniques](docs/architecture-decisions.md) | ADR-003 et décisions suivantes |
+| [Audit d'outillage](docs/tooling-audit.md) | Configuration du poste, versions logicielles et essais de la chaîne d'ingénierie |
+
+### Pilotage et apprentissage
+
+| Document | Contenu |
+| --- | --- |
 | [Plan de réalisation](docs/planning.md) | Lots, jalons et suivi des charges |
-| [Référentiel technique](docs/design-parameters.md) | Paramètres de conception, caractéristiques, calculs et justification des choix |
 | [Registre des risques](docs/risks.md) | Cotation, mesures de maîtrise et vérifications prévues |
 | [Journal d'apprentissage](docs/learning-log.md) | Notions étudiées et réalisations vérifiées |
 

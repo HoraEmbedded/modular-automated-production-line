@@ -1,27 +1,118 @@
 # Exigences et traçabilité
 
+[Accueil du projet](../README.md) · [Documentation](../README.md#documentation)
+
+**Dans ce document**
+
+- [Guide de lecture](#guide-de-lecture)
+- [État à J0](#état-à-j0)
+- [Changements](#changements)
+- [Matrice AFG](#matrice-afg)
+- [Fonctions de communication F-31 à F-38 (§18.10)](#fonctions-de-communication-f-31-à-f-38-1810)
+- [État initial](#état-initial)
+
 Référence : [AFGX-CDCF-002 v2.1](requirements-v2.1.pdf), §18 et annexe B. Matrice initiale de réalisation, non gelée à J0. Le libellé normatif reste celui du PDF ; les preuves attendues ci-dessous sont des critères de travail synthétiques, non des résultats obtenus. Les composants sont des affectations fonctionnelles provisoires, à confirmer à J1.
 
 **Responsable de chaque ligne et de la tenue de la matrice :** Horacia (projet individuel). Une éventuelle revue tierce ou intervention matérielle sera attribuée à une personne réelle si disponible.
 
-Priorités : M (obligatoire H0), E (obligatoire H0-E), C (H1 conditionnel), C-PN (PROFINET matériel conditionnel), S (souhaitable), O (option).
-Méthodes : I (inspection), A (analyse), T (essai virtuel), P (essai physique).
-Statuts : À FAIRE, EN COURS, PASS, FAIL, BLOCKED, NA (motif obligatoire). Applicabilité J0 : H0-E cible, H1/H1-PN non activés (pas de laboratoire), H2/H3 non retenus. Les neuf exigences C/C-PN et AFG-100 portent NA pour ce périmètre, réversibles après décision d'activation et revue matérielle. AFG-094 souhaitable reste À FAIRE. Les 129 M/E restent applicables. Un écart obligatoire applicable ne disparaît pas par changement de statut.
+## Guide de lecture
+
+| Champ | Signification |
+| --- | --- |
+| Priorités | M (obligatoire H0), E (obligatoire H0-E), C (H1 conditionnel), C-PN (PROFINET matériel conditionnel), S (souhaitable), O (option) |
+| Méthodes | I (inspection), A (analyse), T (essai virtuel), P (essai physique) |
+| Statuts | À FAIRE, EN COURS, PASS, FAIL, BLOCKED, NA (motif obligatoire) |
+
+**Applicabilité J0 :** H0-E cible, H1/H1-PN non activés (pas de laboratoire), H2/H3 non retenus. Les neuf exigences C/C-PN et AFG-100 portent NA pour ce périmètre, réversibles après décision d'activation et revue matérielle. AFG-094 souhaitable reste À FAIRE. Les 129 M/E restent applicables. Un écart obligatoire applicable ne disparaît pas par changement de statut.
+
+## État à J0
+
+| Priorité | Total | À FAIRE | EN COURS | PASS | FAIL | BLOCKED | NA |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| M | 93 | 91 | 2 | 0 | 0 | 0 | 0 |
+| E | 36 | 36 | 0 | 0 | 0 | 0 | 0 |
+| C-PN | 5 | 0 | 0 | 0 | 0 | 0 | 5 |
+| C | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
+| S | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| O | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| **Total** | 140 | 128 | 2 | 0 | 0 | 0 | 10 |
+
+Chiffres calculés à partir des statuts de la matrice. Le contrôle initial est conservé en fin de document.
 
 ## Changements
 
-| CR | Date | Motif et changement | Exigences / interfaces / essais affectés (première analyse) | Version d'application | Décision |
-| --- | --- | --- | --- | --- | --- |
-| CR-001 | 2026-12-11 | S7-1500 1511-1 PN pour le banc virtuel, fiabilité et parcours de simulation ; [ADR-001](adr-001-plc-selection.md) | §3.5, 14.9, 14.12, 17.2 ; AFG-001/103/122 ; configuration CPU, licences, accès HMI et réseau ; TC-01, COM-T33, qualification COM à J1 ; R-09/21 | ADR-001, configuration du banc Mission 0 | Accepté ; services externes encore à qualifier |
-| CR-002 | 2026-12-11 | Arborescence progressive, sans répertoires vides ; [ADR-002](adr-002-repository-structure.md) | §28.2, LIV-01 à LIV-15 répartis selon leur responsabilité ; AFG-090/093/139 ; chemins de restauration et preuves TC-48/50, COM-T35 | ADR-002, Mission 0 | Accepté |
-| CR-003 | 2026-12-13 | Demande de deux places par tampon ; absorption temporaire des écarts de cadence | §3.1/3.4, 5, 7, 18, 19 ; AFG-002/006/034/035/036/041/043 au minimum ; E/S, topologie, ICD-001, tracker, réservation, émulateur, supervision, TC-15 à TC-22, TC-26/30/38/41/42 ; INV-02/03/08/12 ; R-01 à R-04. Analyse à compléter. | Cible de cadrage J0 ; gel technique J1 | Capacité 2 demandée explicitement par Horacia ; deux positions série FIFO retenues comme hypothèse de conception |
-| CR-004 | 2026-12-13 (choix 2026-12-15) | Module de fixation et d'organisation de câbles industriels ; A standard, B avec insert de repérage amovible ; faciliter l'identification et les interventions de maintenance | §3.2, 6.4, 8.3 à 8.6 ; AFG-017 à 032, 078/081/083 ; recette, alimentation insert, capteurs S2/S3, conditionnement, émulateur, TC-09 à TC-14, TC-25/39/41 ; conception mécanique et faisabilité virtuelle à vérifier | Concept retenu pour la préparation J0 ; spécification de réalisation à confirmer à J1 | Choix produit validé par Horacia ; application technique à instruire |
+### CR-001
 
-CR-003 : capacité de deux pièces par tampon retenue pour le cadrage ; hypothèse de conception à confirmer à J1 : deux positions unitaires successives par tampon, FIFO, réservation et confirmation par position. 5 + 4 × 2 = 13 pièces ; 8 interfaces entre modules, 12 frontières entre positions pour cette topologie. Aucun nouveau débit garanti. Les lignes AFG-002 et AFG-006 ci-dessous restent la transcription de la v2.1 ; pour le projet modifié, les critères candidats sont cinq stations, quatre tampons de deux places, 13 positions et 12 frontières dans la topologie série ; TC-15 couvre les 12 frontières et TC-20 la saturation à 13, le refus d'admission supplémentaire et le retour de capacité. À confirmer à J1 et reporter dans la matrice de réalisation avant les essais. CR-004 : cible de produit retenue, module de fixation de câbles pour armoires et installations industrielles. Corps commun avec logement pour insert ; variante A sans insert, variante B avec porte-repère amovible préassemblé. S1 attribue la référence logique, S2 emboîte l'insert pour B, S3 contrôle indépendamment la présence selon recette, S4 conditionne, S5 trie A/B/rejet. L'impression des repères, le câblage de l'armoire et l'identification électrique des câbles sont hors procédé. Références commerciales existantes : [Phoenix Contact, repérage de conducteurs et câbles](https://www.phoenixcontact.com/en-fr/products/marking-material/conductor-and-cable-marking). Intérêt d'usage identifié ; originalité commerciale et réduction des temps de maintenance non démontrées. Dimensions, matériau, fixation, contrôle de bonne assise et abstraction Factory I/O à définir à J1. Le PDF v2.1 reste la référence historique ; aucun verdict modifié.
+**Date :** 2026-12-11
+
+**Motif et changement :** S7-1500 1511-1 PN pour le banc virtuel, fiabilité et parcours de simulation ; [ADR-001](adr-001-plc-selection.md)
+
+**Exigences, interfaces et essais affectés :** §3.5, 14.9, 14.12, 17.2 ; AFG-001/103/122 ; configuration CPU, licences, accès HMI et réseau ; TC-01, COM-T33, qualification COM à J1 ; R-09/21
+
+**Version d'application :** ADR-001, configuration du banc Mission 0
+
+**Décision :** Accepté ; services externes encore à qualifier
+
+### CR-002
+
+**Date :** 2026-12-11
+
+**Motif et changement :** Arborescence progressive, sans répertoires vides ; [ADR-002](adr-002-repository-structure.md)
+
+**Exigences, interfaces et essais affectés :** §28.2, LIV-01 à LIV-15 répartis selon leur responsabilité ; AFG-090/093/139 ; chemins de restauration et preuves TC-48/50, COM-T35
+
+**Version d'application :** ADR-002, Mission 0
+
+**Décision :** Accepté
+
+### CR-003
+
+**Date :** 2026-12-13
+
+**Motif et changement :** Demande de deux places par tampon ; absorption temporaire des écarts de cadence
+
+**Exigences, interfaces et essais affectés :** §3.1/3.4, 5, 7, 18, 19 ; AFG-002/006/034/035/036/041/043 au minimum ; E/S, topologie, ICD-001, tracker, réservation, émulateur, supervision, TC-15 à TC-22, TC-26/30/38/41/42 ; INV-02/03/08/12 ; R-01 à R-04. Analyse à compléter.
+
+**Version d'application :** Cible de cadrage J0 ; gel technique J1
+
+**Décision :** Capacité 2 demandée explicitement par Horacia ; deux positions série FIFO retenues comme hypothèse de conception
+
+### CR-004
+
+**Date :** 2026-12-13 (choix 2026-12-15)
+
+**Motif et changement :** Module de fixation et d'organisation de câbles industriels ; A standard, B avec insert de repérage amovible ; faciliter l'identification et les interventions de maintenance
+
+**Exigences, interfaces et essais affectés :** §3.2, 6.4, 8.3 à 8.6 ; AFG-017 à 032, 078/081/083 ; recette, alimentation insert, capteurs S2/S3, conditionnement, émulateur, TC-09 à TC-14, TC-25/39/41 ; conception mécanique et faisabilité virtuelle à vérifier
+
+**Version d'application :** Concept retenu pour la préparation J0 ; spécification de réalisation à confirmer à J1
+
+**Décision :** Choix produit validé par Horacia ; application technique à instruire
+
+### Application de CR-003
+
+Capacité de deux pièces par tampon retenue pour le cadrage ; hypothèse de conception à confirmer à J1 : deux positions unitaires successives par tampon, FIFO, réservation et confirmation par position. 5 + 4 × 2 = 13 pièces ; 8 interfaces entre modules, 12 frontières entre positions pour cette topologie. Aucun nouveau débit garanti. Les lignes AFG-002 et AFG-006 ci-dessous restent la transcription de la v2.1 ; pour le projet modifié, les critères candidats sont cinq stations, quatre tampons de deux places, 13 positions et 12 frontières dans la topologie série ; TC-15 couvre les 12 frontières et TC-20 la saturation à 13, le refus d'admission supplémentaire et le retour de capacité. À confirmer à J1 et reporter dans la matrice de réalisation avant les essais.
+
+### Application de CR-004
+
+Cible de produit retenue, module de fixation de câbles pour armoires et installations industrielles. Corps commun avec logement pour insert ; variante A sans insert, variante B avec porte-repère amovible préassemblé. S1 attribue la référence logique, S2 emboîte l'insert pour B, S3 contrôle indépendamment la présence selon recette, S4 conditionne, S5 trie A/B/rejet. L'impression des repères, le câblage de l'armoire et l'identification électrique des câbles sont hors procédé. Références commerciales existantes : [Phoenix Contact, repérage de conducteurs et câbles](https://www.phoenixcontact.com/en-fr/products/marking-material/conductor-and-cable-marking). Intérêt d'usage identifié ; originalité commerciale et réduction des temps de maintenance non démontrées. Dimensions, matériau, fixation, contrôle de bonne assise et abstraction Factory I/O à définir à J1. 
+
+Le PDF v2.1 reste la référence historique ; aucun verdict modifié.
 
 ## Matrice AFG
 
 Hors décision d'applicabilité NA (référence de décision, non preuve d'essai), les champs preuve obtenue et version/date d'essai restent vides (\- = non disponible) sans preuve. Les résultats locaux TC-01 ne valident ni le procédé ni les communications externes. AFG-001 et AFG-079 restent EN COURS : audit partiel, licences et isolation à compléter. Date du relevé local : 10-11 décembre 2026. Le document d'audit est versionné ; la configuration de réception n'est pas encore figée.
+
+**Accès aux familles :**
+
+- [Périmètre et flux (§18.2)](#périmètre-et-flux-182)
+- [Opérations des stations (§18.3)](#opérations-des-stations-183)
+- [Transferts et ressources (§18.4)](#transferts-et-ressources-184)
+- [Conduite et reprise (§18.5)](#conduite-et-reprise-185)
+- [Programme et supervision (§18.6)](#programme-et-supervision-186)
+- [Vérification et qualité de livraison (§18.7)](#vérification-et-qualité-de-livraison-187)
+- [Passage au matériel (§18.8)](#passage-au-matériel-188)
+- [Communications (§18.11)](#communications-1811)
 
 ### Périmètre et flux (§18.2)
 
@@ -220,8 +311,10 @@ Ces huit fonctions de synthèse ne s'ajoutent pas au total de 140 AFG. Les liais
 
 ## État initial
 
+Historique avant application des décisions d'applicabilité de J0.
+
 | Priorité | Total | À FAIRE | EN COURS | PASS | FAIL | BLOCKED | NA |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | M | 93 | 91 | 2 | 0 | 0 | 0 | 0 |
 | E | 36 | 36 | 0 | 0 | 0 | 0 | 0 |
 | C-PN | 5 | 5 | 0 | 0 | 0 | 0 | 0 |

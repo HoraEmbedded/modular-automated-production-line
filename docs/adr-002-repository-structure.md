@@ -1,7 +1,18 @@
 # ADR-002 : Organisation du dépôt
 
-**Statut :** accepté  
-**Date :** 11 décembre 2026
+[Accueil du projet](../README.md) · [Documentation](../README.md#documentation)
+
+**Dans ce document**
+
+- [Contexte](#contexte)
+- [Décision](#décision)
+- [Alternatives et justification](#alternatives-et-justification)
+- [Règles de versionnement](#règles-de-versionnement)
+- [Registre des décisions](#registre-des-décisions)
+
+| Statut | Date |
+| --- | --- |
+| Accepté | 11 décembre 2026 |
 
 ## Contexte
 
@@ -13,12 +24,12 @@ Organiser le dépôt progressivement par responsabilité :
 
 | Chemin | Contenu |
 | --- | --- |
-| docs/ | Exigences, conception, décisions et rapports |
-| plc/ | Exports de blocs et types de données automate ; archives de jalons utiles |
-| hmi/ | Configuration et exports de supervision |
-| simulation/ | Émulateur de procédé, scènes et paramètres associés |
-| communications/ | Configurations et scripts des services industriels |
-| tests/ | Protocoles, scénarios et résultats structurés |
+| `docs/` | Exigences, conception, décisions et rapports |
+| `plc/` | Exports de blocs et types de données automate ; archives de jalons utiles |
+| `hmi/` | Configuration et exports de supervision |
+| `simulation/` | Émulateur de procédé, scènes et paramètres associés |
+| `communications/` | Configurations et scripts des services industriels |
+| `tests/` | Protocoles, scénarios et résultats structurés |
 
 Les dossiers sont créés à l'apparition de leurs premiers livrables. Le README présente le projet et donne accès aux documents principaux.
 
@@ -34,6 +45,8 @@ Une organisation entièrement à la racine ne sépare pas les responsabilités ;
 - Preuves d'essais sous forme textuelle ou données structurées : stimulus, attendu, observé, verdict. Captures de travail non publiées.
 - Vérification des secrets, licences et données sensibles avant diffusion des configurations et archives.
 - Lien entre exigences, conception, réalisation et essais. Le banc temporaire de TC-01 est documenté dans l'[audit](tooling-audit.md).
+
+## Registre des décisions
 
 Les ADR-001 et ADR-002 restent dans leurs fichiers historiques. À partir d'ADR-003, regrouper les nouvelles décisions dans `docs/architecture-decisions.md` : identifiant, date, contexte, choix, justification et conséquences, en quelques lignes par décision. Créer ce registre lors de la première nouvelle décision.
 

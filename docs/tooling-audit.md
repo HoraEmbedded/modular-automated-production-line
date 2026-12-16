@@ -1,13 +1,37 @@
 # Audit d'outillage
 
-**Date :** 10-11 décembre 2026  
-**État :** TC-01 — essais fonctionnels locaux validés
+[Accueil du projet](../README.md) · [Documentation](../README.md#documentation)
+
+**Dans ce document**
+
+- [Synthèse des essais](#synthèse-des-essais)
+- [1. Configuration du poste](#1-configuration-du-poste)
+- [2. Environnement Siemens et simulation](#2-environnement-siemens-et-simulation)
+- [3. Réseau](#3-réseau)
+- [4. Premier essai de l'automate](#4-premier-essai-de-lautomate)
+- [5. Essais de communication](#5-essais-de-communication)
+- [6. Conclusion TC-01](#6-conclusion-tc-01)
+- [7. Décisions de cadrage J0](#7-décisions-de-cadrage-j0)
+
+| Période | État |
+| --- | --- |
+| 10-11 décembre 2026 | TC-01 : essais fonctionnels locaux validés |
 
 Référence : [cahier des charges v2.1](requirements-v2.1.pdf), AFGX-CDCF-002.
 
 Empreinte SHA-256 : `b4a3d58c91988d491050158fcea36fb1fdd6e4aaf10954701668bd7b5a24bb2e`
 
-Objectif : vérifier la chaîne d'ingénierie avant le développement de la ligne (AFG-001, TC-01).
+**Objectif :** vérifier la chaîne d'ingénierie avant le développement de la ligne (AFG-001, TC-01).
+
+## Synthèse des essais
+
+| Liaison | État |
+| --- | --- |
+| TIA Portal / automate virtuel | OK, local |
+| WinCC / automate | OK, local |
+| Factory I/O / automate | OK, local |
+| Modbus TCP, OPC UA, MQTT | À réaliser |
+| PROFINET IO physique | Non activé |
 
 ## 1. Configuration du poste
 
@@ -69,6 +93,8 @@ Configuration du test : SIMATIC S7-1500, CPU 1511-1 PN (6ES7511-1AL03-0AB0), fir
 | Connexion Factory I/O | Pilote connecté à l'instance virtuelle | OK |
 | Échange avec l'émulateur d'E/S | Entrée et sortie vérifiées | OK : 0 → 1 → 0, sans forçage |
 
+### Observations de mise en service locale
+
 Compilation matérielle : avertissement relatif à l'absence de protection par mot de passe de l'écran CPU. Non bloquant pour le banc virtuel ; à traiter avant une éventuelle mise en service physique.
 
 Instance ProductionLineTest créée en mode PLCSIM (Softbus). Adresse initiale affichée : 192.168.0.1. Après chargement : connexion en ligne à 172.22.10.10, CPU en RUN (voyant vert).
@@ -90,7 +116,15 @@ Aucune erreur de communication observée. Factory I/O 2.5.10 : connexion au simu
 
 ### Essai fonctionnel de l'émulateur
 
-Modules DI 16x24VDC BA (slot 2), DQ 16x24VDC/0.5A BA (slot 3). Compilation et chargement matériel/logiciel réussis. Pilote Siemens S7-PLCSIM connecté à ProductionLineTest ; scène minimale avec bouton-poussoir NO et voyant. Dans OB1, une bobine standard affecte l'état de `TestSensor` (%I0.0) à `TestActuator` (%Q0.0).
+| Élément | Configuration |
+| --- | --- |
+| Entrées | DI 16x24VDC BA (slot 2) |
+| Sorties | DQ 16x24VDC/0.5A BA (slot 3) |
+| Pilote | Siemens S7-PLCSIM, instance `ProductionLineTest` |
+| Scène | Bouton-poussoir NO et voyant |
+| Programme OB1 | Bobine standard : `TestSensor` (`%I0.0`) vers `TestActuator` (`%Q0.0`) |
+
+Compilation et chargement matériel/logiciel réussis.
 
 | Stimulus | Entrée observée | Sortie observée | Voyant | Verdict |
 | --- | --- | --- | --- | --- |
