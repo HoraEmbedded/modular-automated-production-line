@@ -70,3 +70,20 @@ Au terme de la Mission 0 bis (11 décembre 2026), environ 5 h ont été consomm�
 - En cas de retard, réduire le périmètre O, C puis S ; conserver les essais M et E.
 
 Écart de charge = heures réelles − heures prévues ; estimation PERT = (O + 4M + P)/6. Les estimations sont révisées selon les résultats et la disponibilité réelle.
+
+## Auto-revue J0 (en préparation, 16 décembre 2026)
+
+Auto-revue de projet individuel, sans relecteur indépendant. Source : CDC v2.1 §23.2 et §27.2.
+
+| Point | Constat |
+| --- | --- |
+| Besoin et variantes | Module de fixation de câbles, A standard et B avec porte-repère ; CR-004 validé au cadrage |
+| Périmètre | H0-E cible ; H1/H1-PN non activés, pas de laboratoire ; ADR-004 acceptée |
+| Exigences | 140 AFG, 58 familles reliées ; 129 M/E applicables, 1 S à réaliser, 10 NA motivées (H1/H1-PN et extension). Aucun PASS attribué |
+| Moyens | Essais locaux Mission 0 vérifiés ; licences, capacité WinCC, N0 et services externes à qualifier J1 |
+| Changements | CR-003 capacité 2 retenue ; hypothèse série 13 positions / 12 frontières ; CR-004 produit retenu. Gel de la topologie, interfaces et critères modifiés à J1 |
+| Risques | 27 entrées : 12 élevés, 13 moyens, 2 non activés. Actions et tests prévus ; pas de risque actif déclaré maîtrisé |
+| Charge réelle | WP0 : 5 h avant Mission 1 ; Mission 1 prévue 10 h, réel à renseigner ; dérive et reste à calculer |
+| Verdict | En attente du bilan de charge et de la validation finale ; ne vaut pas GO ni réception |
+
+Actions de passage à J1 (responsable : Horacia) : qualifier les moyens et parcours COM, contrôler N0 et licences, confirmer le modèle de procédé et la topologie, réviser les critères de la matrice selon CR-003/004 et réestimer WP1/WP2/WP5/WP8 et WP-COM selon les résultats. Les travaux dépendant d'un moyen non qualifié restent en attente de preuve ou de solution. Voir [registre des risques](risks.md).
