@@ -1,6 +1,6 @@
 # Registre des risques
 
-Revue initiale J0, 2026-12-16. Responsable : Horacia. Source : [cahier des charges v2.1](requirements-v2.1.pdf), §27.1 et §27.4, R-01 à R-25. R-26/27 sont deux ajouts propres au projet (CR-004 et restauration). [CR-003/004](requirements.md#changements) pris en compte ; topologie série à confirmer à J1.
+Revue initiale J0, 2026-12-16. Responsable : Horacia. Source : [cahier des charges v2.1](requirements-v2.1.pdf), §27.1 et §27.4, R-01 à R-25. R-26/27 sont deux ajouts propres au projet (CR-004 et restauration). Les risques de disponibilité personnelle et de chevauchement Docker/WSL2 proposés au programme initial sont intégrés respectivement à R-13 et R-14. [CR-003/004](requirements.md#changements) pris en compte ; topologie série à confirmer à J1.
 
 ## Méthode
 
@@ -15,7 +15,7 @@ P et G initiales représentent l'exposition actuelle estimée ; Pr, Gr et Cr son
 | R-01 | Perte d'identité | Mutation concurrente, doublon ou pièce sans propriétaire | 4 | 5 | 20 | Tracker unique ; commit atomique ; inventaire et assertions | TC-18/23/30/42 · J2/J5 | 1 | 5 | 5 | Ouvert |
 | R-02 | Faux transfert | ACK ancien ou présence déjà active interprétée comme arrivée | 4 | 5 | 20 | TransferID, ordre des observations, idempotence | TC-18/19/42 · J2/J5 | 1 | 5 | 5 | Ouvert |
 | R-03 | Surcapacité | Admission simultanée ou dépassement d'une position ; CR-003 | 3 | 5 | 15 | Réservation par position, exclusion des ressources, saturation à 13 si J1 confirme | TC-16/20/42 · J1/J2/J5 | 1 | 5 | 5 | Ouvert |
-| R-04 | Blocage logique | Ressources réservées sans issue, FIFO bloqué | 3 | 4 | 12 | Arbitrage, analyse des phases et libération conditionnelle | TC-16/20/43 · J2/J5 | 2 | 4 | 8 | Ouvert |
+| R-04 | Blocage logique | Ressources réservées sans issue, FIFO bloqué | 3 | 4 | 12 | Arbitrage, analyse des phases et libération conditionnelle | TC-16/20/21/22/43 · J2/J5 | 2 | 4 | 8 | Ouvert |
 | R-05 | Répétition d'opération | Insertion B interrompue puis répétée à l'aveugle | 3 | 4 | 12 | Conserver contexte, mesurer état réel, disposition autorisée | TC-44 · J3/J5 | 1 | 4 | 4 | Ouvert |
 | R-06 | Faux verdict qualité | S3 recopie S2, B sans porte-repère accepté | 4 | 5 | 20 | Inspection indépendante ; absence valide NOK, mesure invalide UNKNOWN | TC-12/24/39/41 · J3/J5 | 1 | 5 | 5 | Ouvert |
 | R-07 | Reprise intempestive | RESET, retour HMI ou ordre ancien entraîne un départ | 3 | 5 | 15 | START frais distinct, gardes et inventaire, aucune commande via MQTT | TC-29/33/35, COM-T38 · J4/J5 | 1 | 5 | 5 | Ouvert |
@@ -24,8 +24,8 @@ P et G initiales représentent l'exposition actuelle estimée ; Pr, Gr et Cr son
 | R-10 | Simulation trop idéale | Le modèle confirme toujours la commande ; panne non observable | 4 | 4 | 16 | Modèle séparé, retards non nuls, défauts injectés et oracle indépendant | TC-39/40/41 · J1/J5 | 2 | 4 | 8 | Ouvert |
 | R-11 | Rémanence mal comprise | Données conservées prises pour inventaire fiable | 3 | 5 | 15 | Rapprocher observations et mémoire, bloquer si incohérent | TC-30/31 · J4/J5 | 1 | 5 | 5 | Ouvert |
 | R-12 | Pincement ou électrique | Actionneur réel non maîtrisé | – | – | NA | H1 non activé ; analyse de risques et protections par personne compétente avant essais | J7 si H1 activé | – | – | NA | Non activé |
-| R-13 | Charge sous-estimée | Ajouts CR et communications dépassent budget ou disponibilité | 4 | 4 | 16 | Suivi charge réelle, réserve, PERT révisé ; incréments et priorités | Revue hebdo et J0/J1 | 2 | 4 | 8 | Ouvert |
-| R-14 | Communication mal protégée | Accès réseau non prévu ou écriture hors droits | 3 | 5 | 15 | N0 isolé, filtrage, services et comptes limités ; vérifier isolation | AFG-079/104, COM-T36 · J1/J6 | 1 | 5 | 5 | Ouvert |
+| R-13 | Charge sous-estimée | Ajouts CR, communications ou obligations d'études dépassent budget ou disponibilité | 4 | 4 | 16 | Suivi charge réelle et disponibilités hebdomadaires (examens inclus), réserve, PERT révisé ; incréments et priorités | Revue hebdo et J0/J1 | 2 | 4 | 8 | Ouvert |
+| R-14 | Communication mal protégée | Accès réseau non prévu ou écriture hors droits | 3 | 5 | 15 | N0 isolé, filtrage, services et comptes limités ; vérifier isolation et chevauchements Docker/WSL2 avant essais | AFG-079/104, COM-T36 · J1/J6 | 1 | 5 | 5 | Ouvert |
 | R-15 | Communication trompeuse | SAT ou mise en service revendiqués sans matériel | 2 | 3 | 6 | Niveau réalisé explicite et preuves associées à la livraison | TC-50, AFG-140 · J6/J9 | 1 | 3 | 3 | Ouvert |
 | R-16 | Serveur Modbus trop exposé | Écriture de sorties ou mémoire hors zone autorisée | 3 | 5 | 15 | Zone dédiée ou partenaire séparé ; tester refus et invariants | COM-T36/38 · J1/J6 | 1 | 5 | 5 | Ouvert |
 | R-17 | Valeur figée considérée courante | HMI affiche ancienne valeur comme valide | 3 | 4 | 12 | Heartbeat, âge et qualité ; signaler donnée périmée | COM-T33/37 · J6 | 1 | 4 | 4 | Ouvert |
