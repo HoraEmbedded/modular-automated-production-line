@@ -29,7 +29,7 @@ Les ADR-001 et ADR-002 restent dans leurs fichiers historiques.
 
 **Date :** 2026-12-15 | **Statut :** Proposition de cadrage à valider | **Réexamen :** J1 | **Responsable :** HoraEmbedded
 
-**Choix.** Cible H0-E, H0 intermédiaire ; H1 (poste physique S2 de préférence) et H1-PN conditionnels aux moyens et à J7. Accès au laboratoire et inventaire du matériel non confirmés. Pas de réalisation physique engagée. Environnement virtuel ADR-001 maintenu.
+**Choix.** Cible H0-E, H0 intermédiaire ; H1 (poste physique S2 de préférence) et H1-PN conditionnels aux moyens et à J7. Au 16 décembre 2026, aucun accès à un laboratoire d'automatisme n'est disponible. H1 et H1-PN ne sont pas activés dans le périmètre actuel ; réexaminer uniquement si des moyens réels deviennent accessibles et après revue J7. Pas de réalisation physique engagée. Environnement virtuel ADR-001 maintenu.
 
 **Banc.** Préférer Factory I/O pour les interactions physiques qu'il représente correctement ; prévoir un émulateur de procédé séparé et testable si les pièces, les défauts ou les répétitions ne sont pas correctement représentés. Ne pas déduire les entrées du succès attendu des séquences. Vérifier à J1 l'interface du modèle, l'indépendance des observations et les parcours Modbus TCP/OPC UA ; MQTT via Edge et broker local. Le TC-01 local ne qualifie pas les services externes.
 
