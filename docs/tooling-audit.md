@@ -158,8 +158,8 @@ Base commune des essais CPU : 1511-1 PN 6ES7511-1AL03-0AB0, FW V3.0, TIA V18, PL
 
 | Service | Parcours candidat / essai minimal | État |
 | --- | --- | --- |
-| TCP/IP local | Adaptateur Siemens, accessibilité puis échange réel ; non-régression ciblée TIA/WinCC/Factory I/O | À réaliser |
-| Modbus TCP | MB_CLIENT vers serveur de test local ; lecture registre connu et traitement d'erreur | À réaliser |
+| TCP/IP local | Adaptateur Siemens, accessibilité puis échange réel ; non-régression ciblée TIA/WinCC/Factory I/O | Configuration et contrôles confirmés par l'utilisatrice ; relevés applicatifs non inspectés |
+| Modbus TCP | MB_CLIENT vers serveur de test local 172.22.10.50:502 ; FC03, registre protocolaire 0, valeur 1234 ; traitement d'erreur | Préparation |
 | OPC UA | Serveur CPU si disponible, client local ; navigation et lecture d'une valeur variable, certificat/licence | À réaliser |
 | MQTT | Broker local et client pub/sub ; protections et parcours Edge à qualifier ensuite | À réaliser |
 | WinCC | Capacité PowerTags et durée de licence | À relever |
