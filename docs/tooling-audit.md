@@ -79,7 +79,7 @@ Le plan d'adressage N0 est conservé pour la suite. Aucun réglage réseau Windo
 
 Préparation en cours : relever les interfaces IPv4 et routes Windows, vérifier les plages Docker/WSL2 actives ou configurées, sauvegarder localement la configuration de l'adaptateur Siemens. Utiliser TCP/IP local (`<Local>`), sans pont vers Wi-Fi/Ethernet physique, sans passerelle par défaut sur l'adaptateur de simulation, ni désactivation des protections. Adresse hôte candidate 172.22.10.50/24, CPU 172.22.10.10/24. Le réseau de données N0 n'est pas encore configuré. Le manuel PLCSIM Advanced V5.0 §5.1 distingue Softbus et TCP/IP local ; aucun autre adaptateur physique ne doit recouvrir le sous-réseau de simulation.
 
-État : relevé courant et vérification d'isolement à réaliser. Windows 11 build 26300 : support officiel de la combinaison exacte V5.0 Update 2 non établi. Les essais locaux antérieurs ne suffisent pas à le démontrer.
+Relevé du 17 décembre 2026 : sauvegardes locales de configuration effectuées ; adaptateur Siemens identifié (Ethernet 2, initialement 192.168.0.10/24). Aucun chevauchement N0 dans les routes IPv4 observées, notamment WSL/Hyper-V. Docker et distributions WSL arrêtés ; plages Docker non vérifiées, à contrôler avant activation. Configuration cible de l'adaptateur et vérification d'isolement encore à réaliser. Windows 11 build 26300 : support officiel de la combinaison exacte V5.0 Update 2 non établi. Les essais locaux antérieurs ne suffisent pas à le démontrer.
 
 ## 4. Premier essai de l'automate
 
